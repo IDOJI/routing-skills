@@ -12,6 +12,7 @@
 
 - [학술 · 논문 · LaTeX](routes/academic.md)
 - [코딩 · 디버깅 · 테스트](routes/coding.md)
+- [데이터 처리 · 규칙 기반 변환](routes/data-science.md)
 - [Mermaid · HTML 시각화](routes/visualization.md)
 - [Obsidian · 스킬 관리](routes/knowledge-management.md)
 

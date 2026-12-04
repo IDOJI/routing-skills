@@ -31,5 +31,9 @@
   {"id": "debugging-without-tests", "input": "이 버그를 테스트 없이 수정해 줘.", "workflow": null, "skills": ["coding-debugging"]},
   {"id": "meta-implementation", "input": "새 스킬을 구현해 줘.", "workflow": null, "skills": ["meta-skill-creation"]},
   {"id": "dashboard-implementation", "input": "대시보드를 개발해 줘.", "workflow": null, "skills": ["visualization-html"]},
-  {"id": "math-explicit-format", "input": "이 식을 LaTeX로 써 줘.", "workflow": null, "skills": ["mathematics-latex"]}
+  {"id": "math-explicit-format", "input": "이 식을 LaTeX로 써 줘.", "workflow": null, "skills": ["mathematics-latex"]},
+  {"id": "rule-transformation", "input": "제공한 변환 규칙을 적용하고 미매칭 사례를 보고해 줘.", "workflow": null, "skills": ["rule-based-data-transformation"]},
+  {"id": "rule-transformation-english", "input": "Apply the transformation rules and export the rule summary as Parquet.", "workflow": null, "skills": ["rule-based-data-transformation"]},
+  {"id": "rule-transformation-definition", "input": "규칙 기반 변환이 뭐야?", "workflow": null, "skills": []},
+  {"id": "parquet-format-only", "input": "이 CSV를 Parquet으로 저장해 줘.", "workflow": null, "skills": []}
 ]
