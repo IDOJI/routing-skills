@@ -1,9 +1,10 @@
 ---
 name: obsidian-note-writing
-description: 초안이나 자료를 Obsidian 노트로 정리한다. Vault 규칙에 맞는 front matter, 제목, 출처, 내부 링크가 필요한 작업에 사용한다.
+description: Write an AI answer, draft, or source material as a single Obsidian note ready to copy or save. Apply a searchable title, sources, internal links, and vault conventions.
 ---
 
-1. Vault에 적용되는 지침과 사용자가 지정한 제목, 위치, 메타데이터를 확인한다. 기존 노트를 편집하면 유지해야 하는 문장과 링크를 먼저 파악한다.
-2. 주제와 핵심 내용을 앞에 두고, 근거와 후속 질문을 의미 있는 제목 아래 정리한다. front matter는 프로젝트가 사용하는 필드가 있을 때 적용한다.
-3. 확인한 Vault 노트 또는 사용자가 지정한 노트에 내부 링크를 건다. 외부 출처는 Markdown 링크로 남긴다.
-4. 파일 작성이 요청됐고 위치에 접근할 수 있으면 기존 파일을 확인한 뒤 Markdown 원문을 저장한다. 채팅용 노트는 [출력 형식](../../core/output-format.md)에 맞춘다.
+1. Include the searchable concept or claim in the title and answer in the opening paragraph. For learning answers, identify the subject and necessary assumptions so the note can stand alone. Use only the headings and paragraphs a short answer needs.
+2. Follow the user's requested title and location and the vault's conventions. Include only the front matter and tags used by the vault or requested by the user. Do not leave tagging or splitting the note as manual steps before saving.
+3. Use `[[wikilinks]]` where the connection between concepts is meaningful. If the vault is accessible, prefer existing titles and aliases. Links to concepts for future study are welcome. A link alone does not establish that a file already exists. Give verified external sources as Markdown links.
+4. In chat, follow the [output format](../../core/output-format.md) and provide one copyable block. Before saving directly, search existing notes. If a note matches, verify the scope of the edit and preserve existing text, sources, and links. Write the Markdown body directly to the file.
+5. When writing one note, focus on that note. If the user requests bulk organization of accumulated notes, follow the [vault organization instructions](../obsidian-vault-organization/SKILL.md).

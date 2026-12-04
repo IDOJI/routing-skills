@@ -1,62 +1,61 @@
 ---
 name: rule-based-data-transformation
-description: 실제 관측 데이터를 기반으로 변환규칙을 정의하고, 기존 규칙과 사용자 지정 규칙을 분리하여 적용한다. 변환규칙별 그룹화, 원문별 매핑, 적용 빈도 집계, 독립적 검증 및 Parquet 저장을 수행하는 데이터 처리 Skill.
+description: Apply original and user-defined rules to observed data. Trace raw values to rule groups, count applications, validate independently, and export Parquet files.
 ---
 
-## 🟩2️⃣ 01. 기본 원칙
+## 🟩2️⃣ 01. General principles
 
-- 실제 데이터에 존재하는 고유값(`unique values`)을 먼저 확인한다.
-- 실제 데이터에 존재하지 않는 가상 행, 사용자에게 제공받지 않은 예외규칙, 가상의 검증 사례를 임의로 생성하지 않는다.
-- 사용자가 제공한 변환규칙은 현재 원본에 해당 값이나 조건이 없어도 코드에 구현한다.
-- 사용자가 제공한 변환규칙을 최우선으로 준수한다.
-- 기존 데이터의 변수, 자료형, 대상자, 행 순서 및 원본 값을 보존한다.
-- 변환 결과는 새로운 변수에 저장하고 기존 변수는 덮어쓰지 않는다.
-- 모든 변환 결과는 어떤 규칙에 의해 생성되었는지 추적할 수 있어야 한다(Traceability).
-- 사용자가 별도로 지정하지 않는 한 R과 Parquet를 기본 데이터 처리 환경으로 사용한다.
+- Inspect actual unique values first. Never invent rows, unspecified exceptions, or hypothetical validation cases.
+- Follow the user's transformation rules. Implement every supplied condition, including conditions absent from this input.
+- Preserve existing variables, types, subjects, row order, and raw values. Store derived values in new columns.
+- Trace every transformed result to its rule. Use R and Parquet unless the user specifies otherwise. When generating code, apply the [R conventions](../coding-r/SKILL.md) by default and the [Python](../coding-python/SKILL.md) or [SAS](../coding-sas/SKILL.md) conventions when that language is requested. Across implementations, retain the rule blocks, precedence, validation, configurable output directory, and Parquet schemas described below. The R session and section-heading conventions apply to R scripts.
 
-## 🟩2️⃣ 02. 변환규칙의 구분
+## 🟩2️⃣ 02. Rule types
 
-| 규칙 유형 | 정의 | 처리 방침 |
-|---|---|---|
-| 기존 일반 규칙 | 사용자가 제공한 일반적인 변환규칙 | 그대로 적용 |
-| 기존 개별 규칙 | 특정 원문에 대해 이미 지정된 예외규칙 | 일반 규칙보다 우선 |
-| 사용자 추가 지정 규칙 | 사용자가 추가하거나 수정한 규칙 | 최우선 적용 |
-| 추가 해석 규칙 | 단위, 공백, 구분자 등 명확한 표기 차이 | 해석 근거를 별도로 기록 |
-| 미정의 규칙 | 의미 또는 변환값을 확정할 수 없는 원문 | 임의 처리 금지, 검토 대상 |
+| Type | Definition | Handling |
+| --- | --- | --- |
+| Original general rule | General transformation supplied by the user | Apply as specified |
+| Original specific rule | Existing exception for a particular raw value | Takes precedence over general rules |
+| Additional user-defined rule | Rule added or revised by the user | Highest priority |
+| Additional interpretation | Clear notation differences in units, spacing, or delimiters | Record the rationale separately |
+| Undefined case | Meaning or transformed value cannot be determined | Flag for review |
 
-- `ORIGINAL RULES` 블록에 기존 일반 규칙과 기존 개별 규칙을 모두 구현한다. 제공된 규칙의 조건과 변환값을 보존하고, 현재 원본에서 일치하는 값이 없는 조건도 구현 대상에 포함한다.
-- `USER-DEFINED RULES` 블록에는 사용자가 특정 원문 또는 복합 매핑 키에 대해 추가로 지시한 조건과 변환값을 둔다. 원래 규칙 블록을 수정하지 않고 별도의 매핑 테이블 또는 독립 함수에 추가한다.
-- 같은 원문에 여러 규칙이 일치하면 사용자 추가 지정 → 기존 개별 → 기존 일반 → 승인된 추가 해석 순으로 최종 규칙을 선택한다. 선택한 규칙의 그룹과 출처를 기록한다. 같은 우선순위에서 결과가 상충하면 사용자에게 확인한다.
-- 제공된 규칙 중 현재 원본에서 조건에 일치하는 값이 없는 규칙은 구현 후 `미관측`과 적용 건수 `0`으로 따로 보고한다. 미관측 여부는 우선순위로 최종 규칙을 고르기 전에 조건별로 확인한다. 이 규칙을 위해 원본이나 매핑에 가상 레코드를 추가하지 않는다.
+Implement all original general and specific rules in `ORIGINAL RULES`. Preserve their conditions and outputs even when the input contains no matching value. Put case-specific additions in a separate lookup table or function in `USER-DEFINED RULES`. Key each addition by the raw value or the full composite key. Keep the original definitions intact.
 
-### 미매칭 사례 확인과 규칙 추가
+When rules overlap, select the additional user-defined rule first, then the original specific rule, then the original general rule, then an approved interpretation. Record the winning group and source. Ask the user to resolve conflicting outcomes at the same priority.
 
-1. 원본의 고유 원문과 빈도를 확인한 뒤 규칙을 적용한다. 다른 열의 값에 따라 결과가 달라지면 해당 조건을 포함한 매핑 키 단위로 확인한다.
-2. 실제 원본에 있으면서 승인된 규칙이 하나도 일치하지 않는 사례를 `검토필요`로 남긴다. 원문, 해당 조건, 빈도(`N_ROWS`), 미매칭 사유를 사용자에게 표로 보여 준다.
-3. 사례별 변환값이나 처리 방법을 사용자에게 요청한다. 사용자가 답하면 `USER-DEFINED RULES`에 추가하고 원본에서 다시 실행해 결과와 집계를 검증한다. 기존 규칙에 이미 일치한 값이라도 사용자가 추가 지시한 정확한 조건에는 사용자 규칙을 우선 적용한다.
+In Korean reports, retain the labels `미관측` (unobserved) and `검토필요` (needs review).
 
-## 🟩2️⃣ 03. 규칙 적용 우선순위
+Check each supplied condition against the input before applying precedence. Report a condition with no matching input separately as unobserved, with zero applications. Do not add synthetic records to the data or mapping to represent it.
+
+### Resolve unmatched cases
+
+1. Inspect distinct raw values and their frequencies. If the output depends on other columns, include their values in the mapping key.
+2. Flag each observed key with no approved match as needing review. Show the user the raw value, conditions, frequency (`N_ROWS`), and reason in a table.
+3. Ask how to transform or handle each case. Add the user's instructions to `USER-DEFINED RULES`, rerun from the original input, and validate outputs and counts. An additional instruction for an exact case takes precedence even if an original rule already matched it.
+
+## 🟩2️⃣ 03. Rule precedence
 
 ```mermaid
 flowchart TB
-    A("원본 데이터 로드") --> B("실제 고유 원문 및 빈도 확인")
-    B --> P("미관측 조건을 포함한 제공 규칙 정의")
-    P --> C{"사용자 추가 지정 규칙"}
-    C -->|해당| G("선택한 규칙 적용 및 출처 기록")
-    C -->|미해당| D{"기존 개별 지정 규칙"}
-    D -->|해당| G
-    D -->|미해당| E{"기존 일반 규칙"}
-    E -->|해당| G
-    E -->|미해당| F{"명확하고 승인된 추가 해석"}
-    F -->|가능| G
-    F -->|불가능| X("미매칭 원문과 빈도 보고 및 사용자 규칙 요청")
-    X -.->|추가 규칙 수신 후 원본에서 재실행| A
-    G --> H("원문별 변환 결과 생성")
-    H --> I("규칙별 그룹화 및 빈도 집계")
-    I --> J("독립적인 변환 결과 검증")
-    J --> K{"미정의 원문 없이 모든 검증 통과"}
-    K -->|Yes| L("Parquet 저장 및 재읽기 검증")
-    K -->|No| Y("확인할 항목 보고 및 최종 저장 중단")
+    A("Load source data") --> B("Inspect actual unique values and frequencies")
+    B --> P("Define all supplied conditions, including unobserved ones")
+    P --> C{"Additional user-defined rule?"}
+    C -->|Yes| G("Apply selected rule and record source")
+    C -->|No| D{"Original specific rule?"}
+    D -->|Yes| G
+    D -->|No| E{"Original general rule?"}
+    E -->|Yes| G
+    E -->|No| F{"Clear and approved interpretation?"}
+    F -->|Yes| G
+    F -->|No| X("Report unmatched values and counts and request instructions")
+    X -.->|Rerun from source after receiving rules| A
+    G --> H("Map raw values to results")
+    H --> I("Group by rule and count applications")
+    I --> J("Validate transformations independently")
+    J --> K{"All checks passed and all values resolved?"}
+    K -->|Yes| L("Save Parquet and verify by reading it back")
+    K -->|No| Y("Report items to review and stop final export")
 
     classDef gray fill:#334155,stroke:#94a3b8,color:#f8fafc;
     classDef blue fill:#1e3a5f,stroke:#60a5fa,color:#eff6ff;
@@ -73,66 +72,54 @@ flowchart TB
     class X,Y red;
 ```
 
-## 🟩2️⃣ 04. 변환규칙 그룹화
+## 🟩2️⃣ 04. Transformation rule groups
 
-모든 변환규칙에는 고유하고 의미 있는 그룹 코드를 부여한다.
+Assign each distinct transformation a meaningful group code.
 
-| 변수명 | 정의 |
-|---|---|
-| `APPLIED_RULE_GROUP` | 변환규칙의 고유 그룹 코드 |
-| `APPLIED_RULE` | 실제 적용된 변환규칙 설명 |
-| `RULE_SOURCE` | 기존 규칙, 사용자 추가 지정, 추가 해석 |
-| `TRANSFORM_STATUS` | 변환 완료, 부분 사용, 제외, 검토필요 |
+| Field | Meaning |
+| --- | --- |
+| `APPLIED_RULE_GROUP` | Unique code for the rule group |
+| `APPLIED_RULE` | Description of the rule actually applied |
+| `RULE_SOURCE` | Original rule, user addition, or additional interpretation |
+| `TRANSFORM_STATUS` | Transformation and analysis status (complete, partially usable, excluded, or needs review) |
 
-그룹 코드는 다음 원칙으로 생성한다.
+Use the same code for identical logic and separate codes for different logic. Keep codes stable across changes in sorting or frequency. For composite transformations, encode the combination of component rules. Give user-defined rules their own codes, such as `USER_01` and `USER_02`. Distinguish original exceptions from original general rules.
 
-- 동일한 변환 논리에는 동일한 그룹 코드를 부여한다.
-- 서로 다른 변환 논리는 별도 그룹으로 구분한다.
-- 데이터 정렬 순서나 빈도가 변경되어도 그룹 코드는 유지한다.
-- 복합 변환은 적용된 세부 규칙의 조합을 코드에 반영한다.
-- 사용자 지정 규칙은 `USER_01`, `USER_02` 등의 독립 코드를 사용한다.
-- 기존 규칙의 예외는 일반 규칙과 구분한다.
+## 🟩2️⃣ 05. Raw-value mapping table
 
-## 🟩2️⃣ 05. 원문별 변환 매핑 테이블
+Build a mapping table from the distinct observed values.
 
-원본 데이터의 고유값을 기준으로 변환 매핑 테이블을 생성한다.
+| Field | Meaning |
+| --- | --- |
+| `RAW_VALUE` | Original value before transformation |
+| `NORMALIZED_VALUE` | Normalized or corrected value |
+| `TRANSFORMED_VALUE` | Final transformed value |
+| `TRANSFORM_STATUS` | Transformation and analysis-use status |
+| `APPLIED_RULE_GROUP` | Group of the selected rule |
+| `APPLIED_RULE` | Transformation rule description |
+| `RULE_SOURCE` | Origin of the rule |
+| `NORMALIZATION_NOTE` | Changes to the raw value and how it was interpreted |
+| `REVIEW_NOTE` | Items requiring clarification |
+| `N_ROWS` | Number of source rows represented by this entry |
 
-| 변수명 | 정의 |
-|---|---|
-| `RAW_VALUE` | 변환 전 원본 값 |
-| `NORMALIZED_VALUE` | 정규화 또는 보정된 값 |
-| `TRANSFORMED_VALUE` | 최종 변환값 |
-| `TRANSFORM_STATUS` | 변환 및 분석 사용 상태 |
-| `APPLIED_RULE_GROUP` | 적용된 규칙 그룹 |
-| `APPLIED_RULE` | 변환규칙 설명 |
-| `RULE_SOURCE` | 규칙의 출처 |
-| `NORMALIZATION_NOTE` | 원문 수정 및 해석 내역 |
-| `REVIEW_NOTE` | 추가 확인이 필요한 사항 |
-| `N_ROWS` | 해당 원문이 존재하는 전체 행 수 |
+Create one mapping record per distinct raw value, extending the key with condition columns when they affect the result. Retain both raw and transformed values. Distinguish true NA, text denoting missingness, an empty string, and numeric zero. Include every transformed output when multiple variables are derived. Verify that joining the mapping to the input preserves all rows without duplication.
 
-- 고유 원문 하나당 하나의 매핑 레코드를 생성한다.
-- 원문과 변환값을 모두 보존한다.
-- 실제 NA, 문자형 결측 표현, 빈 문자열, 숫자 0을 구분한다.
-- 여러 신규 변수가 생성되는 경우 해당 변환값을 모두 매핑 테이블에 포함한다.
-- 다른 변수의 값에 따라 변환 결과가 달라지는 경우, 해당 조건을 매핑 키에 추가한다.
-- 매핑 테이블을 원본 데이터에 연결할 때 행의 중복이나 유실이 발생하지 않도록 한다.
+## 🟩2️⃣ 06. Rule summary table
 
-## 🟩2️⃣ 06. 규칙별 그룹 집계 테이블
+Write a separate Parquet table showing which rules were used and how often.
 
-변환규칙별로 그룹화하여 어떤 유형의 규칙이 얼마나 적용되었는지 확인할 수 있도록 별도의 Parquet 파일을 생성한다.
+| Field | Meaning |
+| --- | --- |
+| `APPLIED_RULE_GROUP` | Rule group code |
+| `RULE_SOURCE` | Origin of the rule |
+| `APPLIED_RULE` | Rule description |
+| `N_RAW` | Distinct raw values assigned to the group |
+| `N_ROWS` | Records assigned to the group |
+| `PCT_RAW` | Percentage of all distinct raw values |
+| `PCT_ROWS` | Percentage of all records |
+| `RAW_VALUES` | Full list of raw values assigned to the group |
 
-| 변수명 | 정의 |
-|---|---|
-| `APPLIED_RULE_GROUP` | 변환규칙 그룹 코드 |
-| `RULE_SOURCE` | 규칙의 출처 |
-| `APPLIED_RULE` | 변환규칙 설명 |
-| `N_RAW` | 해당 규칙이 적용된 고유 원문 수 |
-| `N_ROWS` | 해당 규칙이 적용된 전체 레코드 수 |
-| `PCT_RAW` | 전체 고유 원문 대비 비율 |
-| `PCT_ROWS` | 전체 레코드 대비 비율 |
-| `RAW_VALUES` | 해당 규칙이 적용된 원본 값 전체 목록 |
-
-집계 시 다음 조건을 반드시 검증한다.
+When each raw value or mapping key has one final rule group, verify both totals.
 
 $$
 \sum_{g=1}^{G} N_{\mathrm{RAW},g}=N_{\mathrm{RAW}}
@@ -142,108 +129,97 @@ $$
 \sum_{g=1}^{G} N_{\mathrm{ROWS},g}=N_{\mathrm{ROWS}}
 $$
 
-단, 위 조건은 각 원문 또는 매핑 키에 하나의 최종 규칙 그룹을 부여하는 경우에 적용한다.
+- Distinguish unique values, rows, and subjects. A subject can occur in multiple groups, so summing group subject counts can double-count subjects.
+- Use the final mapping of observed values and include each group's full list. Report original and user-defined rule frequencies separately.
+- For composite mappings, calculate `N_RAW` and the denominator for `PCT_RAW` using the same composite key.
+- Store `RAW_VALUES` as a Parquet list column that preserves original values. Read it back and check missing values, empty strings, and numeric zero.
+- Report zero applications for unobserved rules separately. Compute applied frequencies and raw-value lists from observed data.
 
-- 고유 원문 수, 전체 행 수, 고유 대상자 수를 혼동하지 않는다.
-- 동일 대상자가 여러 그룹에 포함될 수 있으므로 그룹별 대상자 수를 단순 합산하지 않는다.
-- 규칙별 원문 목록은 생략하지 않는다.
-- 기존 규칙과 사용자 지정 규칙의 적용 빈도를 구분하여 집계한다.
-- 집계는 실제 원문의 최종 매핑을 기준으로 계산한다. 조건 열을 포함한 복합 키로 매핑했다면 `N_RAW`와 `PCT_RAW`의 집계 단위도 같은 키로 맞춘다.
-- `RAW_VALUES`는 원본 값을 보존하는 Parquet 리스트 컬럼으로 저장한다. 실제 결측값, 빈 문자열, 숫자 0의 구분을 저장 후 재읽기에서도 확인한다.
-- `미관측` 규칙의 적용 건수는 별도 보고에 표시하고, 실제 적용 빈도와 원문 목록에는 관측된 값만 포함한다.
+## 🟩2️⃣ 07. Compare old and new values
 
-## 🟩2️⃣ 07. 기존값과 신규 변환값 비교
+When a previous derived variable exists, write a separate comparison table.
 
-기존 가공 변수가 존재하면 신규 변환값과 비교하는 별도의 테이블을 생성한다.
+| Category | Meaning |
+| --- | --- |
+| Same | Old and new values match |
+| Changed | Values differ |
+| Added | Old value missing, new value present |
+| Removed | Old value present, new value missing |
+| Both missing | Both values missing |
 
-| 비교 유형 | 정의 |
-|---|---|
-| 동일 | 기존값과 신규값이 일치 |
-| 변경 | 기존값과 신규값이 다름 |
-| 신규값 추가 | 기존값은 결측이지만 신규값 존재 |
-| 신규값 제외 | 기존값은 존재하지만 신규값은 결측 |
-| 모두 결측 | 기존값과 신규값 모두 결측 |
-
-수치형 변수는 차이도 함께 계산한다.
+For numeric variables, also calculate the difference.
 
 $$
 \Delta x=x_{\mathrm{new}}-x_{\mathrm{old}}
 $$
 
-기존값을 정답으로 간주하지 않으며, 신규 변환값의 정확성은 지정된 변환규칙을 기준으로 판단한다.
+Judge correctness against the specified transformation rules. An existing derived value may itself be wrong.
 
-## 🟩2️⃣ 08. 변환 결과 검증
+## 🟩2️⃣ 08. Validate results
 
-| 검증 항목 | 검증 방법 |
-|---|---|
-| 입력 데이터 확인 | 실제 행 수, 열 수, 대상자 수 확인 |
-| 고유 원문 확인 | 실제 고유값 및 빈도 확인 |
-| 원본 보존 | 기존 변수, 자료형, 값, 행 순서 비교 |
-| 원문별 변환 정확성 | 독립적으로 정의한 기대값과 비교 |
-| 사용자 지정 규칙 | 실제 존재하는 지정 원문의 기대값 비교 |
-| 매핑 정확성 | 원문과 변환 결과의 연결 검증 |
-| 빈도 정확성 | 원문별·규칙별 빈도 합계 비교 |
-| 결측 처리 | 결측, 제외, 부분 사용의 구분 확인 |
-| 미정의 원문 | 실제 미매칭 원문 또는 매핑 키, 발생 건수, 미매칭 사유 확인 |
-| 미관측 규칙 | 제공된 조건이 코드에 포함되었는지 확인하고, 이번 원본의 적용 건수를 0으로 기록 |
-| 기존값 비교 | 변경 여부 및 수치 차이 확인 |
-| 출력 데이터 | 저장 후 재읽기 및 저장 전 데이터와 비교 |
-| 입력 파일 보존 | 저장 전후 입력 파일 체크섬 비교 |
+| Check | Method |
+| --- | --- |
+| Input | Confirm actual row, column, and subject counts |
+| Raw values | Inspect distinct values and frequencies |
+| Source preservation | Compare original variables, types, values, and row order |
+| Transformation accuracy | Compare mapped outcomes with independently derived expectations |
+| User-defined rules | Verify expected outcomes for specified keys present in the data |
+| Mapping | Check the link between each source key and its result |
+| Frequencies | Reconcile totals across the raw-value and rule tables |
+| Missing data | Distinguish missing, excluded, and partially usable values |
+| Undefined values | Identify observed unmatched keys, their counts, and the reason |
+| Unobserved rules | Verify implementation of the condition and record zero applications in this input |
+| Previous values | Verify change categories and numeric differences |
+| Output | Read back each file and compare it with its pre-export data |
+| Input file integrity | Compare input checksums before and after saving |
 
-- 변환 함수 자체를 그대로 재사용하여 기대값을 생성하지 않는다.
-- 내부 일관성 검증과 독립적인 변환 정확성 검증을 구분한다.
-- 변환값 검증은 실제 데이터에 존재하는 원문으로 수행한다. 미관측 조건은 코드에 반영됐는지와 적용 건수만 확인한다.
-- 기대 건수는 실제 데이터 또는 사용자가 제공한 근거를 바탕으로 설정한다.
-- 이전 프로젝트의 행 수, 대상자 수, 고유값 수를 새로운 프로젝트에 재사용하지 않는다.
-- 검증 실패 시 원문, 기대값, 실제값, 적용 규칙, 빈도를 출력한다.
-- 미정의 원문 또는 검증 실패가 존재하면 최종 분석용 파일 저장을 중단한다.
-- 실행하지 않은 검증을 PASS로 보고하지 않는다.
+- Derive expectations independently of the transformation function. Distinguish internal consistency from an independent check of correctness.
+- Test transformed values on observed source data. For an unobserved condition, check its implementation and application count.
+- Base expected counts on current data or user-provided evidence. Never transfer row, subject, or distinct-value counts from a previous project.
+- On failure, show the raw value, expected value, actual value, applied rule, and frequency.
+- Stop the final analysis export while any raw value is undefined or any validation fails. Report checks that were not run as unverified.
 
-## 🟩2️⃣ 09. 출력 파일 관리
+## 🟩2️⃣ 09. Output files
 
-데이터 변환 작업은 원칙적으로 다음 4개 파일을 생성한다.
+| Filename | Contents |
+| --- | --- |
+| `{STEP}.{DATASET}.parquet` | Final transformed data |
+| `{STEP}.{VARIABLE}_mapping.parquet` | Mapping for each distinct raw value or key |
+| `{STEP}.{VARIABLE}_rule_summary.parquet` | Rule groups and application frequencies |
+| `{STEP}.{VARIABLE}_comparison.parquet` | Comparison with the previous derived value, when available |
 
-| 출력 파일명 | 내용 |
-|---|---|
-| `{STEP}.{DATASET}.parquet` | 최종 변환 데이터 |
-| `{STEP}.{VARIABLE}_mapping.parquet` | 고유 원문별 변환 매핑 |
-| `{STEP}.{VARIABLE}_rule_summary.parquet` | 규칙별 그룹화 및 적용 빈도 |
-| `{STEP}.{VARIABLE}_comparison.parquet` | 기존값과 신규 변환값 비교 |
+- Save the final data, mapping, and rule summary together. Link the mapping and summary by `APPLIED_RULE_GROUP` so readers can trace which raw values each rule grouped.
+- The comparison file is optional when no earlier variable exists.
+- Let the user set `out_path` in the `Directory settings` block near the top of the R code. Honor requested filenames and construct each path with `file.path(out_path, filename)`. Create the directory at export time if needed.
+- Preserve the input file. Back up an existing output before replacing it.
+- Write temporary files, read them back, and promote them to final paths only after validation passes. Treat partially saved output sets as incomplete.
+- Report actual paths, filenames, row counts, and column counts.
 
-- 최종 변환 데이터와 함께 원문별 매핑과 규칙별 요약을 저장한다. 매핑의 `APPLIED_RULE_GROUP`으로 요약과 연결해 어떤 원문들이 어떤 규칙으로 묶였는지 확인할 수 있어야 한다.
-- 비교할 기존 변수가 없다면 comparison 파일은 생략할 수 있다.
-- R 코드 상단의 `Directory settings` 블록에서 사용자가 출력 디렉터리 `out_path`를 지정할 수 있게 한다. 사용자가 지정한 파일명을 우선하며, 각 출력 경로는 `file.path(out_path, 파일명)`으로 구성한다. 출력 디렉터리가 없으면 저장 단계에서 생성한다.
-- 원본 입력 파일은 덮어쓰지 않는다.
-- 기존 출력 파일이 존재하면 교체 전에 백업한다.
-- 임시 파일에 저장하고 재읽기 검증을 통과한 후 최종 파일로 저장한다.
-- 여러 출력 파일 중 일부만 저장되었다면 전체 작업을 완료로 처리하지 않는다.
-- 실제 저장 경로, 파일명, 행 수, 열 수를 최종 출력한다.
+## 🟩2️⃣ 10. R code structure
 
-## 🟩2️⃣ 10. R 코드 작성 구조
+Write standalone code that runs in a fresh R session.
 
-모든 코드는 이전 R 세션에 의존하지 않는 독립 실행형으로 작성한다.
+| Order | Code block | Purpose |
+| ---: | --- | --- |
+| 01 | Packages | Load packages and configure the environment |
+| 02 | Directory settings | Set input paths and output directory `out_path` |
+| 03 | Load datasets | Read the original data |
+| 04 | Inspect actual data | Inspect observed distinct values and frequencies |
+| 05 | Utility functions | Define shared helpers |
+| 06 | ORIGINAL RULES | Define original general and specific rules, including unobserved conditions |
+| 07 | USER-DEFINED RULES | Define additional instructions for exact values or composite keys |
+| 08 | Rule priority | Resolve precedence |
+| 09 | Transform unique values | Transform each distinct raw key |
+| 10 | Detect undefined values | Report unmatched keys and counts, and check unobserved rule counts |
+| 11 | Attach results | Join results to the source data |
+| 12 | Rule-level summary | Group and count applications |
+| 13 | Compare values | Compare previous and new derived values |
+| 14 | Validation | Check transformation results |
+| 15 | Export | Write Parquet outputs |
+| 16 | Final verification | Read back and verify saved files |
+| 17 | Inspect results | Inspect final results and mappings |
 
-| 순서 | 코드 블록 | 역할 |
-|---:|---|---|
-| 01 | Packages | 패키지 및 환경 설정 |
-| 02 | Directory settings | 입력 경로와 출력 디렉터리 `out_path` 지정 |
-| 03 | Load datasets | 원본 데이터 로드 |
-| 04 | Inspect actual data | 실제 고유값 및 빈도 확인 |
-| 05 | Utility functions | 공통 함수 정의 |
-| 06 | ORIGINAL RULES | 미관측 조건을 포함한 기존 일반·개별 변환규칙 |
-| 07 | USER-DEFINED RULES | 사용자가 특정 원문 또는 매핑 키에 대해 추가로 지정한 변환규칙 |
-| 08 | Rule priority | 규칙 적용 우선순위 |
-| 09 | Transform unique values | 고유 원문별 변환 |
-| 10 | Detect undefined values | 실제 미매칭 사례와 빈도 보고, 미관측 규칙의 적용 건수 확인 |
-| 11 | Attach results | 원본 데이터에 결과 연결 |
-| 12 | Rule-level summary | 규칙별 그룹화 및 빈도 집계 |
-| 13 | Compare values | 기존값과 신규값 비교 |
-| 14 | Validation | 변환 결과 검증 |
-| 15 | Export | Parquet 저장 |
-| 16 | Final verification | 저장 후 재읽기 검증 |
-| 17 | Inspect results | 최종 결과 및 매핑 확인 |
-
-모든 R 코드 블록의 제목은 다음 형식으로 통일한다.
+Use the following heading format for R code blocks.
 
 ```r
 ## 🟩2️⃣ 01. Packages ================================================
@@ -263,36 +239,29 @@ out_path <- "output"
 # Add user-approved mappings for specific source keys here.
 ```
 
-- 코드 주석은 영어로 작성한다.
-- 변환규칙 설명과 분석 결과는 한국어로 작성한다.
-- 코드 일부만 수정하여 제시하기보다, 사용자가 전체 코드를 요청하면 입력부터 출력까지 완전한 코드를 제공한다.
-- 불필요한 합성 데이터, 가상 검증 사례 및 중복 코드를 생성하지 않는다.
+Write code comments in English and transformation rule descriptions and analysis results in Korean. When the user requests complete code, provide the full path from input to output. Avoid unnecessary synthetic data, hypothetical validation cases, and duplicated code.
 
-## 🟩2️⃣ 11. 최종 결과 보고 형식
+## 🟩2️⃣ 11. Final report
 
-결과 보고는 불필요한 설명을 줄이고 다음 항목을 Markdown 테이블 중심으로 제공한다.
+Report the following concisely, primarily in Markdown tables.
 
-| 보고 항목 | 내용 |
-|---|---|
-| 기존 변환규칙 | 실제 데이터에 적용되는 기존 규칙 |
-| 사용자 지정 규칙 | 실제 적용되는 추가 지정 규칙 |
-| 추가 해석 내역 | 원문, 수정값, 변환값, 해석 근거 |
-| 미관측 규칙 | 사용자가 제공했으나 원본에 일치하는 값이 없는 규칙과 적용 건수 0 |
-| 미정의 원문 | 변환하지 못한 실제 원문, 해당 조건, 빈도, 사유 및 사용자가 정할 변환값 또는 처리 방법 |
-| 규칙별 집계 | 그룹별 고유 원문 수 및 전체 행 수 |
-| 데이터 처리 전후 | 행 수, 열 수, 대상자 수 |
-| 검증 결과 | 항목별 PASS / FAIL / 미검증 |
-| 출력 파일 | 파일명, 저장 경로, 데이터 구성 |
+| Item | Contents |
+| --- | --- |
+| Original rules | Original rules applied to observed data |
+| User-defined rules | Additional user instructions actually applied |
+| Additional interpretations | Raw, corrected, and transformed values and the rationale |
+| Unobserved rules | Supplied conditions with no matching input and zero applications |
+| Undefined values | Observed raw values, conditions, counts, reasons, and the transformation or handling decision needed from the user |
+| Rule summary | Distinct keys and row counts per group |
+| Before and after | Row, column, and subject counts |
+| Validation | Pass, fail, or unverified for each check |
+| Outputs | Filenames, paths, and dataset structure |
 
-## 🟩2️⃣ 12. 금지 사항
+## 🟩2️⃣ 12. Practices to avoid
 
-- 실제 데이터에 없는 원문을 임의로 가정하여 사용자가 제공하지 않은 규칙 추가
-- 사용자가 지정하지 않은 수치 보정값 적용
-- 기존 규칙과 사용자 추가 지정 규칙의 혼합 관리
-- 원본 값의 직접 덮어쓰기
-- 불명확한 원문의 임의 변환 또는 무단 제외
-- 변환 과정 및 적용 규칙의 누락
-- 고유 원문 수와 실제 레코드 수의 혼동
-- 실제 데이터 확인 없이 변환 결과나 빈도 추정
-- 검증 결과를 확인하지 않은 상태에서 작업 완료 선언
-- 규칙별 그룹화 및 매핑 파일 없이 최종 데이터만 저장
+- Inventing unsupported rules for hypothetical input or applying unspecified numeric corrections.
+- Mixing original and additional user-defined rules in one block.
+- Overwriting raw values or arbitrarily transforming or excluding ambiguous values.
+- Omitting transformation steps or the rules that produced a result.
+- Confusing distinct values with record counts, or estimating results and frequencies without inspecting the input.
+- Declaring completion before verification, or saving only the final data without its mapping and rule summary.

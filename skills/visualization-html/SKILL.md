@@ -1,10 +1,10 @@
 ---
 name: visualization-html
-description: Obsidian에 붙여넣을 수 있는 HTML과 인라인 CSS로 정량 차트, KPI 카드, 대시보드를 작성한다.
+description: Build quantitative charts, KPI cards, and dashboards with HTML and inline CSS suitable for pasting into Obsidian.
 ---
 
-1. 비교 목적, 데이터 단위, 분모, 집계 기간을 확인한다. 원본 수치가 없으면 확인이 필요한 값을 표시한다.
-2. 목적에 맞는 표, 막대 또는 카드 형식을 사용한다. 막대 길이는 동일한 척도를 적용하고 값과 단위를 직접 표시한다.
-3. Obsidian용 출력은 Markdown 본문에 삽입할 수 있는 HTML 조각으로 제공한다. 인라인 CSS와 Obsidian 테마 색상 변수에 일반 CSS 대체값을 함께 사용한다.
-4. 색만으로 상태를 구분하지 않는다. 텍스트, 레이블, 수치로 같은 정보를 확인할 수 있게 한다. 외부 라이브러리나 JavaScript에 의존하지 않는다.
-5. 좁은 화면, 밝은 테마, 어두운 테마에서의 가독성과 데이터 일치를 확인한다.
+1. Identify the comparison, units, denominator, and aggregation period. Flag values that need verification when source data is missing.
+2. Choose a table, bars, or cards suited to the task. Use a consistent scale for bar lengths and display values and units directly.
+3. Deliver an HTML fragment for embedding in Markdown. Use inline CSS and standard CSS fallbacks for Obsidian theme colors.
+4. Convey status with text, labels, or numbers as well as color. Keep the fragment independent of external libraries and JavaScript.
+5. Verify data accuracy and readability on narrow screens and in light and dark themes.

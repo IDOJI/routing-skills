@@ -1,9 +1,9 @@
-# 출력 형식
+# Output format
 
-사용자가 형식을 지정하면 그 형식을 적용한다. 파일이 산출물이면 대상 형식 그대로 저장한다.
+Use the user's requested format. When delivering a file, save it in the target format.
 
-Obsidian에 복사하는 채팅 답변은 전체를 하나의 백틱 4개 외부 `markdown` 블록으로 감싼다. 내부 코드와 Mermaid는 백틱 3개와 언어 식별자를 사용한다. Vault에 직접 쓰는 `.md` 파일에는 외부 블록 없이 Markdown 본문을 저장한다.
+For chat responses to be copied into Obsidian, wrap the whole response in a single outer four-backtick `markdown` block. Use three backticks and a language identifier for nested code and Mermaid. When writing a `.md` file directly to the vault, save the Markdown body without the outer fence.
 
-- 구조적 시각화는 Mermaid 원본, HTML이 적합한 정량 차트와 카드형 시각화는 HTML과 인라인 CSS 원본을 제공한다.
-- 수식은 Obsidian MathJax에 맞춰 인라인 `$...$`, 블록 `$$...$$`를 사용한다.
-- 출처는 복사 가능한 Markdown 링크로 표기한다. 코드가 필요하면 실행에 필요한 전제와 실행 방법을 함께 남긴다. 코드 주석은 영어로 작성한다.
+- Provide Mermaid source for structural diagrams. For quantitative charts and cards suited to HTML, supply HTML with inline CSS.
+- Use Obsidian-compatible MathJax, with `$...$` for inline math and `$$...$$` for display math.
+- Give sources as copyable Markdown links. When code is needed, include prerequisites and execution instructions. Write code comments in English.

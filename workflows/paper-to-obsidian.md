@@ -1,8 +1,8 @@
-# 논문에서 Obsidian 노트로
+# Turn a paper into an Obsidian note
 
-논문을 분석하고 그 결과를 Obsidian 노트로 정리하라는 요청에 적용한다. 입력은 논문 원문, 제공된 발췌문 또는 확인 가능한 논문 식별자다.
+Use this workflow when the user asks for paper analysis as an Obsidian note. Input can be the paper, a supplied excerpt, or a verifiable paper identifier.
 
-1. [논문 분석](../skills/academic-paper-analysis/SKILL.md)으로 서지 정보, 연구 질문, 방법, 결과, 한계와 근거 위치를 정리한다.
-2. 사용자가 수식 유도나 방법 시각화를 요청했다면 선택된 LaTeX 또는 Mermaid 스킬을 이 단계에 적용한다. 보조 산출물은 해당 분석 문단에 배치한다.
-3. [Obsidian 노트 작성](../skills/obsidian-note-writing/SKILL.md)으로 분석을 노트에 옮긴다. 노트에 논문 링크와 확인한 자료 범위를 남기고, 방법과 결과의 근거를 유지한다.
-4. [최종 검증](../core/validation.md)으로 출처, 수치, 노트 형식을 확인한다. 사용자가 파일 저장을 요청하고 적절한 Vault 경로가 확인됐으면 그 경로에 작성한다.
+1. Use [paper analysis](../skills/academic-paper-analysis/SKILL.md) to collect bibliographic details, the question, methods, results, limitations, and evidence locations.
+2. If the user requests a derivation or method diagram, apply the selected LaTeX or Mermaid skill here. Place the result next to the relevant analysis.
+3. Use [Obsidian note writing](../skills/obsidian-note-writing/SKILL.md) to assemble the note. Include the paper link, the scope of the material reviewed, and the evidence for methods and results.
+4. Use the [final checks](../core/validation.md) to verify sources, numbers, and format. If the user requests a file and the vault path is confirmed, write the note there.

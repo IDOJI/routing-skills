@@ -1,9 +1,9 @@
 ---
 name: coding-debugging
-description: 코드의 오류, 예외 또는 잘못된 동작을 조사하고 고친다. 재현 가능한 실패, 로그, 스택 트레이스가 있는 작업에 사용한다.
+description: Investigate and fix errors, exceptions, or incorrect behavior using reproducible failures, logs, and stack traces.
 ---
 
-1. 기대 동작과 실제 동작을 확인하고, 실패하는 정상 진입점과 환경을 파악한다.
-2. 제공된 입력과 로그로 문제를 재현한다. 재현이 불가능하면 확보한 관찰과 가정을 구분한다.
-3. 오류가 생기는 지점과 원인을 확인한 뒤 수정한다. 오류를 숨기는 변경보다 원인을 수정한다.
-4. 실패했던 경로를 다시 실행하고 인접한 정상 동작을 확인한다. 재검증은 [테스트 스킬](../coding-testing/SKILL.md)을 참고한다.
+1. Establish expected and actual behavior, the failing entry point, and its environment.
+2. Reproduce the issue with the supplied inputs and logs. If reproduction fails, distinguish observations from assumptions.
+3. Locate the failure and fix its underlying cause.
+4. Rerun the failing path and check related normal behavior. Consult the [testing skill](../coding-testing/SKILL.md) for regression checks.

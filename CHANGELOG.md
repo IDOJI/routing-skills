@@ -1,6 +1,6 @@
-# 변경 이력
+# Changelog
 
 ## 0.1.0
 
-- 분야별 라우터, 공통 지침, 초기 스킬 10개와 논문에서 Obsidian으로 이어지는 워크플로를 추가했다.
-- ChatGPT, Codex, Obsidian용 연결 지침과 라우팅 확인 CLI를 추가했다.
+- Added domain routes, shared instructions, the initial ten skills, and the paper-to-Obsidian workflow.
+- Added adapters for ChatGPT, Codex, and Obsidian, and a CLI for checking routing decisions.

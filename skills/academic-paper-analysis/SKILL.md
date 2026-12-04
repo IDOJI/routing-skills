@@ -1,10 +1,10 @@
 ---
 name: academic-paper-analysis
-description: 논문의 연구 질문, 방법, 결과, 기여와 한계를 근거와 함께 분석한다. 논문 요약, 리뷰, 비교에 사용한다.
+description: Analyze a paper’s research question, methods, results, contributions, and limitations. Use for evidence-based summaries, reviews, and comparisons.
 ---
 
-1. 제공된 논문, DOI 또는 링크를 확인한다. 접근한 자료의 범위와 판본을 기록한다. 초록만 확인했다면 그 범위에서 분석한다.
-2. 연구 질문과 비교 대상, 연구 설계, 데이터, 주요 결과를 추출한다. 주요 수치에는 단위와 해당 절, 표, 그림을 덧붙인다.
-3. 방법이 질문에 답할 수 있는지 평가한다. 연구 설계에 맞는 점검이 필요하면 [방법론 검토 기준](references/methodology.md)을 읽는다.
-4. 저자의 해석과 분석자의 판단을 구분한다. 결측 정보, 편향 가능성, 일반화 범위를 표시한다.
-5. 별도 산출물 형식이 없다면 핵심 결론, 연구 질문, 방법, 결과, 한계 순서로 정리한다. 구조화된 리뷰 양식이 필요하면 [논문 분석 템플릿](assets/paper-analysis-template.md)을 사용한다.
+1. Identify the supplied paper, DOI, or link. Record the version and the material you could access. Limit an abstract-only review to what the abstract supports.
+2. Extract the research question, comparators, study design, data, and main results. Give the unit and the section, table, or figure for each key number.
+3. Assess whether the methods can answer the question. Consult the [methodology checklist](references/methodology.md) for design-specific checks.
+4. Distinguish the authors’ interpretation from your judgment. Identify missing information, potential bias, and limits on generalization.
+5. Unless the user specifies a format, cover the main conclusion, question, methods, results, and limitations in that order. Use the [paper analysis template](assets/paper-analysis-template.md) for a structured review.

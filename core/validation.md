@@ -1,6 +1,6 @@
-# 최종 검증
+# Final checks
 
-- 답변과 파일이 요청된 산출물, 형식, 제약을 충족하는지 확인한다.
-- 논문 주장, 인용, 코드 실행 결과는 실제로 확인한 범위만 보고한다. 데이터의 수치, 단위, 집계 기준을 대조한다.
-- 대상 환경에서 실행하거나 렌더링할 수 있으면 실제로 확인한다. 확인이 불가능하면 수행한 점검과 확인이 필요한 부분을 구분한다.
-- Obsidian에 복사하는 채팅 답변은 외부 블록 하나에 본문과 모든 내부 코드 블록이 들어갔는지 확인한다. 파일에는 외부 블록을 제거하고 상대 링크와 front matter를 확인한다.
+- Check that the answer and files meet the requested deliverable, format, and constraints.
+- Report paper claims, citations, and code execution results only to the extent verified. Cross-check data values, units, and aggregation criteria.
+- When possible, run or render the result in the target environment. Otherwise distinguish checks performed from checks still needed.
+- For an Obsidian chat response, ensure that one outer block contains the body and all nested code blocks. For a file, remove the outer block and check relative links and front matter.

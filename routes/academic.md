@@ -1,6 +1,6 @@
-# 학술 · 논문 · LaTeX
+# Academic work, papers, and LaTeX
 
-논문 내용의 평가나 요약, 논문 원고 작성, 상세 수식 작업에 적용한다. 기존 논문을 평가하면서 원고를 작성하는 복합 요청이면 두 스킬을 함께 선택한다. 간단한 개념 설명이나 출처 링크 요청은 기본 답변으로 처리한다.
+Use these routes to review or summarize papers, draft manuscripts, or work through equations. Select both paper skills for requests combining analysis and writing. Use `academic-knowledge` for study notes. In general conversation, a simple definition or a request for a source link can use the default instructions.
 
 ```json
 {
@@ -16,6 +16,11 @@
     "match": ["latex", "mathjax", "라텍스", "수식", "수학적", "증명", "미분", "방정식", "theorem", "equation", "derivation"],
     "require": [["유도", "도출", "증명\\s*(?:해|하|을 (?:작성|보여))", "정리해", "작성", "표기", "변환", "계산", "풀이", "풀어", "(?:latex|mathjax|라텍스)(?:으)?로\\s*써", "derive", "prove", "convert", "format", "solve", "typeset"]],
     "exclude": ["^(?:latex|mathjax)(?:란|가|이)?\\s*(?:뭐|무엇|란 무엇)", "^what is (?:latex|mathjax)\\??$"]
+  },
+  "academic-knowledge": {
+    "match": ["(?:학습|공부|지식|개념)\\s*노트", "학습용", "learning note", "knowledge note", "study note", "학술.{0,5}(?:직관|개념 설명)", "(?:obsidian|옵시디언).{0,12}(?:학습|개념)", "(?:개념|직관).{0,12}(?:옵시디언|obsidian)", "(?:무엇|뭐야|뭔지|what is).{0,70}(?:옵시디언|obsidian)", "(?:옵시디언|obsidian).{0,70}(?:무엇|뭐야|뭔지|what is)"],
+    "require": [["정리", "설명", "알려", "작성", "저장", "만들", "노트로", "write", "create", "turn", "explain", "summari[sz]e"]],
+    "exclude": ["논문.{0,12}(?:분석|요약|리뷰)", "(?:review|summari[sz]e) (?:this|the) (?:paper|preprint)"]
   }
 }
 ```

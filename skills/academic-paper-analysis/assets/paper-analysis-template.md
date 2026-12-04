@@ -1,13 +1,13 @@
-# 논문 분석
+# Paper analysis
 
-## 서지 정보
+## Bibliographic information
 
-## 핵심 결론
+## Main conclusion
 
-## 연구 질문
+## Research question
 
-## 방법과 데이터
+## Methods and data
 
-## 결과와 근거
+## Results and evidence
 
-## 해석과 한계
+## Interpretation and limitations

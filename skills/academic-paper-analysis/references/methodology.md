@@ -1,10 +1,10 @@
-# 방법론 검토 기준
+# Methodology checklist
 
-| 설계 | 확인 항목 |
+| Study design | What to check |
 | --- | --- |
-| 무작위 실험 | 배정과 눈가림, 탈락, 분석 모집단, 효과 크기와 불확실성 |
-| 관찰 연구 | 표본 선정, 교란 통제, 결측 처리, 측정 오류와 민감도 분석 |
-| 예측 모델 | 데이터 분할, 전처리 누수, 기준 모델, 지표 선택과 외부 검증 |
-| 정성 연구 | 표집과 분석 절차, 해석 근거, 반례와 적용 맥락 |
+| Randomized experiment | Allocation, blinding, attrition, analysis population, effect size, and uncertainty |
+| Observational study | Sampling, confounding control, missing data, measurement error, and sensitivity analyses |
+| Predictive model | Data splits, preprocessing leakage, baselines, metrics, and external validation |
+| Qualitative study | Sampling and analysis procedures, evidence for interpretations, counterexamples, and context |
 
-점검 결과는 논문에서 확인 가능한 정보와 연결한다. 인과 해석의 수준을 연구 설계에 맞춘다.
+Connect each finding to information available in the paper. Match causal interpretations to what the design supports.

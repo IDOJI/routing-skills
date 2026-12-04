@@ -1,10 +1,10 @@
 ---
 name: domain-task
-description: 스킬이 수행하는 작업과 적용할 상황을 한두 문장으로 쓴다.
+description: State what the skill does and when to use it in one or two sentences.
 ---
 
-# 수행 절차
+# Procedure
 
-1. 입력, 기대 산출물, 적용할 제약을 확인한다.
-2. 스킬의 작업 순서를 작성한다. 별도 자료가 필요하면 경로와 읽는 조건을 명시한다.
-3. 실제 결과를 확인할 수 있는 검증 기준을 적는다.
+1. Identify the inputs, expected output, and applicable constraints.
+2. Describe the steps. Give the path and reading condition for any additional resource.
+3. Specify how to verify the result.

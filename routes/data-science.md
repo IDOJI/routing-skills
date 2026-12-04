@@ -1,6 +1,6 @@
-# 데이터 처리 · 규칙 기반 변환
+# Data processing and rule-based transformation
 
-제공된 규칙에 따라 원본 데이터를 변환하고 나서 미매칭 값, 원문별 매핑, 규칙별 적용 집계 또는 Parquet 결과가 필요한 작업에 사용한다. 파일 형식만 Parquet으로 바꾸는 요청이나 변환 개념을 묻는 일반 질문은 기본 지침으로 처리한다.
+Use this route to transform raw data with supplied rules and report unmatched values, raw-value mappings, rule counts, or Parquet results. Use default instructions for a format-only Parquet conversion or a general question about transformations.
 
 ```json
 {
