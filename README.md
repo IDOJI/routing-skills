@@ -1,2 +1,57 @@
 # routing-skills
-A modular framework for AI instruction routing, reusable skills, and context engineering.
+
+A personal instruction repository shared by Codex, ChatGPT, and Obsidian. Keep task-specific rules in the relevant project and reusable procedures here.
+
+## Run in the cloud
+
+Run the CLI from the checkout with Python 3.10 or later. File selection, context assembly, and routing checks use the standard library and require no API key.
+
+```bash
+cd /workspace/routing-skills
+python3 scripts/route.py route 'Review this paper and turn it into an Obsidian note.'
+python3 scripts/route.py route 'Fix this error in my Python code.' --context
+python3 scripts/route.py check
+```
+
+The first routing command selects the `paper-to-obsidian` workflow and its paper analysis and note writing skills. The second prints the shared policies and the Python, debugging, and testing instructions. To select skills explicitly, repeat `--skill NAME` or specify `--workflow NAME`.
+
+The CLI matches Korean and English patterns stored in the domain routes. Different phrasings can produce different selections. The `--context` flag prints instructions for the agent that will generate the response or save the file.
+
+For R, Python, and SAS code, the router selects language-specific guidance alongside any applicable implementation, debugging, testing, or data transformation skills. A port can use both the source and target language skills. [R coding rules](skills/coding-r/SKILL.md) · [Python coding rules](skills/coding-python/SKILL.md) · [SAS coding rules](skills/coding-sas/SKILL.md)
+
+For behavior-preserving cleanup, ask to simplify existing code. For example, `python3 scripts/route.py route 'Simplify this one-use SAS macro.' --context` loads the shared cleanup and SAS instructions. [Code humanizer](skills/coding-humanizer/SKILL.md) · [SAS cleanup workflow](workflows/sas-code-humanizer.md)
+
+## Use with an agent
+
+| Environment | Adapter | Setup |
+| --- | --- | --- |
+| Codex | [AGENTS.md](adapters/codex/AGENTS.md) | Add the connection instructions to the project's existing `AGENTS.md`. |
+| ChatGPT | [Custom instructions](adapters/chatgpt/custom-instructions.md) | After publishing to GitHub, paste the adapter into custom instructions. To try a cloud version first, upload the Markdown files as project sources and keep the local-source instruction. |
+| Obsidian | [AGENTS.md](adapters/obsidian/AGENTS.md) | Add the adapter to the vault's existing `AGENTS.md` and use a checkout path the agent can read. |
+
+ChatGPT can read GitHub files when its tools and permissions allow it. The Codex and Obsidian adapters read files by path. For native skill discovery, register the skills in the platform's supported skill location.
+
+To clone the repository on a Mac, run the following command and adjust the adapter path if needed.
+
+```bash
+git clone https://github.com/IDOJI/routing-skills.git ~/Developer/routing-skills
+```
+
+## Collect learning notes in Obsidian
+
+With the learning instructions active in ChatGPT, a question such as “What is Fisher information?” yields a titled, self-contained note. To select the same instructions from the CLI without conversational context, run:
+
+```bash
+python3 scripts/route.py route 'What is Fisher information?' --workflow learning-to-obsidian --context
+```
+
+Use the vault organization skill to review duplicates or build a map of content from existing notes. [Learning workflow](workflows/learning-to-obsidian.md) · [Vault organization](skills/obsidian-vault-organization/SKILL.md) · [Recommended skills](skills/academic-knowledge/references/recommended-skills.md)
+
+## Add a skill
+
+1. Use the [skill template](templates/skill-template.md) to create `skills/<domain>-<task>/SKILL.md`. Match the directory name to the front matter's `name`.
+2. Register the skill in a [domain route](ROUTER.md#domain-routes). For a new domain, add a route file and link it from `ROUTER.md`. A rule needs one match in `match` and one in each `require` group. Any `exclude` match blocks selection. List companion skills in `with`.
+3. To compose skills in order, add a workflow and register its required skills in execution order in `ROUTER.md`.
+4. Add a positive example and a near miss to the [regression cases](evals/routing/cases.json). Run `python3 scripts/route.py check`.
+
+[Skill authoring procedure](skills/meta-skill-creation/SKILL.md) · [Changelog](CHANGELOG.md)
