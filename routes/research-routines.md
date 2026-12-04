@@ -64,6 +64,38 @@ Select the requested research operation. Bibliographic identity, catalog filing,
     "match": ["(?:논문|paper).{0,25}(?:위키|wiki)|(?:위키|wiki).{0,18}(?:논문 출처|paper evidence)"],
     "require": [["저장|추출|반영|extract|add|integrate"]],
     "with": ["personal-wiki-extract"]
+  },
+  "reviewer-response-matrix": {
+    "match": ["리뷰어|심사\\s*의견|reviewer (?:feedback|comments?|responses?)|response matrix"],
+    "require": [["대응표|답변서|답변표|응답.{0,10}(?:작성|정리)|답변.{0,10}(?:작성|정리)|response matrix|draft.{0,26}(?:response|repl)|point.by.point"], ["만들|작성|정리|구성|build|prepar|draft|turn|create|respond"]]
+  },
+  "research-results-storyboard": {
+    "match": ["(?:표|그림).{0,24}(?:스토리보드|storyboard)|(?:figure|table).{0,30}storyboard|storyboard.{0,30}(?:figure|table)"],
+    "require": [["만들|구성|설계|짜|build|plan|draft|design"]]
+  },
+  "statistical-methods-paper": {
+    "match": ["통계(?:적|학)?\\s*방법론\\s*논문|statistical method(?:s|ology|ological)? (?:paper|article)|statistical methodology paper"],
+    "require": [["정밀|요약|분석|정리|summari[sz]|analy[sz]|critique"]]
+  },
+  "bayesian-prior-extraction": {
+    "match": ["사전\\s*분포|(?:model |Bayesian )?priors?\\b"],
+    "require": [["모수별|추출|초매개변수.{0,10}(?:정리|기록)|extract|tabulate"]]
+  },
+  "research-pandoc-slides": {
+    "match": ["Pandoc"],
+    "require": [["슬라이드|발표자료|발표 자료|PPTX|slides?"], ["생성|만들|작성|변환|슬라이드로|convert|build|draft|create|export"]]
+  },
+  "clinical-text-anonymization": {
+    "match": ["(?:임상|의료|환자).{0,24}(?:텍스트|기록|문서|원문|서술)|(?:clinical|medical|patient) (?:text|narrative|record|document)"],
+    "require": [["익명화|비식별|anonymi[sz]e|de.identif"]]
+  },
+  "paper-watch-fulltext-qc": {
+    "match": ["Paper\\s*Watch|(?:논문\\s*PDF|paper PDF).{0,20}(?:원문|본문|full[ -]?text)|full[ -]?text.{0,45}paper PDF"],
+    "require": [["(?:원문|본문|full[ -]?text).{0,24}(?:검수|검증|대조|QC|audit|verif)|(?:audit|verify|check).{0,24}full[ -]?text"]]
+  },
+  "sas-project-layout": {
+    "match": ["SAS.{0,35}(?:프로젝트|포트폴리오|project|portfolio)"],
+    "require": [["(?:폴더|디렉터리).{0,15}(?:번호|prefix|접두)|number.{0,18}(?:folder|director)|(?:numbered|ordered) (?:layout|folders?)"]]
   }
 }
 ```

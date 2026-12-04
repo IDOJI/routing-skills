@@ -58,8 +58,8 @@ Choose by deliverable: file intake, chapter splitting, page extraction, exercise
     "require": [["문장별.{0,8}해석|번갈아|교대|대역.{0,8}(?:만들|작성)|interleave|align|sentence.by.sentence"]]
   },
   "anki-language-review": {
-    "match": ["(?:일본어|영어|Japanese|English).{0,30}(?:Anki|안키)|(?:Anki|안키).{0,24}(?:일본어|영어|Japanese|English)"],
-    "require": [["검수 표|검수표|pending|CSV|review table"]],
+    "match": ["(?:일본어|영어|Japanese|English).{0,30}(?:Anki|안키)|(?:Anki|안키).{0,24}(?:일본어|영어|Japanese|English)", "Anki.{0,30}(?:review(?:ed)? (?:ZIP|bundle)|검수.{0,6}ZIP)|(?:검수.{0,6}ZIP|review(?:ed)? (?:ZIP|bundle)).{0,22}Anki"],
+    "require": [["검수 표|검수표|pending|CSV|review table|(?:ZIP|bundle).{0,16}(?:검증|검수|점검)|(?:validate|check|verify).{0,30}(?:ZIP|bundle)"]],
     "with": ["anki-card-common"]
   },
   "english-exercise-notes": {
@@ -81,6 +81,47 @@ Choose by deliverable: file intake, chapter splitting, page extraction, exercise
   "anki-kanji-headings": {
     "match": ["한자.{0,22}(?:heading|헤딩|H2|훈음)|kanji.{0,20}heading"],
     "require": [["뜻풀이|보강|add.{0,12}gloss|annotate"]]
+  },
+  "exercise-note-split": {
+    "match": ["묶음\\s*(?:연습)?문제|(?:문제|연습문제).{0,12}(?:노트|문제별|개별)|(?:노트|OCR).{0,20}문제|(?:exercise|problem|workbook|question).{0,20}(?:notes?|bundle)|(?:notes?|bundle).{0,25}(?:exercise|problem|questions?)"],
+    "require": [["쪼개|분할|나눠|분리|split|separate"]]
+  },
+  "vault-math-delimiters": {
+    "match": ["(?:수학|수식).{0,24}(?:노트|볼트).{0,28}(?:수식|구분자)|(?:수식\\s*구분자|display[ -]math delimiters?)"],
+    "require": [["점검|검사|고쳐|정규화|audit|check|normalize|fix"]]
+  },
+  "kanji-textbook-notes": {
+    "match": ["한자암기박사|한자\\s*교재|kanji (?:textbook|workbook)|획순\\s*(?:그림|도식)|stroke.order (?:diagram|crop)"],
+    "require": [["OCR.{0,12}(?:분할|정리)|노트화|정리해|크[롭랍]|추가해|crop|split|turn.{0,40}notes|prepare"]],
+    "exclude": ["(?:교재|한자암기박사).{0,8}(?:없는|밖)|off.book kanji|kanji outside (?:the |this )?(?:workbook|textbook)"]
+  },
+  "kanji-mnemonic-note": {
+    "match": ["새(?:로운)?\\s*한자|교재에?\\s*없는\\s*한자|(?:new|off.book|outside the workbook) kanji|한자.{0,10}암기법"],
+    "require": [["추가|저장|암기법.{0,12}(?:만들|작성)|add|file|save|create"]]
+  },
+  "lecture-transcript-notes": {
+    "match": ["(?:강의|발표).{0,12}(?:녹취|녹음|전사)|(?:lecture|class) (?:recording|transcript)"],
+    "require": [["주제별|노트로|요약|정리|summari[sz]|organize|turn.{0,75}notes"]]
+  },
+  "teps-session-archive": {
+    "match": ["(?:Weekly\\s*)?TEPS|텝스"],
+    "require": [["(?:문제|회차|session|questions?).{0,20}(?:저장|정리|archive|save)|(?:archive|save|file).{0,30}(?:session|questions?)"]]
+  },
+  "toefl-reading-practice": {
+    "match": ["토플\\s*리딩|TOEFL reading"],
+    "require": [["연습|루틴.{0,8}(?:진행|적용|시작)|지문.{0,15}정리|오답.{0,10}정리|practice|coach|organize|work through"]]
+  },
+  "center-exam-section-split": {
+    "match": ["센터영어분할|센터시험\\s*영어|(?:English.{0,12}Center (?:Test|Exam)|Center (?:Test|Exam).{0,12}English)"],
+    "require": [["센터영어분할|유형별|대문항별|split|separate"], ["센터영어분할|나눠|분할|쪼개|split|separate"]]
+  },
+  "subtitle-study-cards": {
+    "match": ["(?:영어\\s*자막|영어\\s*대사|English (?:subtitles|captions)|subtitle transcript)|(?:자막|subtitles?).{0,30}(?:Anki|안키)"],
+    "require": [["카드.{0,10}(?:만들|생성)|CSV.{0,10}(?:만들|변환)|(?:make|create|convert|turn).{0,55}(?:cards?|CSV)"]]
+  },
+  "japanese-column-archive": {
+    "match": ["일본어\\s*칼럼|천성인어|일본어\\s*칼럼\\s*블로그|Japanese (?:newspaper |blog )?columns?"],
+    "require": [["저장|스크랩|아카이브|archive|capture|save"]]
   }
 }
 ```

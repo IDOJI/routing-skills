@@ -33,6 +33,34 @@ Capture source material, integrate knowledge, maintain references during moves, 
   "youtube-download": {
     "match": ["유튜브|YouTube|영상.{0,8}음성"],
     "require": [["다운로드|MP3.{0,8}(?:저장|추출)|download|save.{0,10}(?:video|audio)"]]
+  },
+  "vault-note-restore": {
+    "match": ["(?:옵시디언|볼트|vault|Obsidian).{0,45}(?:노트|블록|블럭|문단|구간|note|block|paragraph)|(?:note|block|paragraph).{0,45}(?:vault|Obsidian)|(?:노트|블록|블럭).{0,12}(?:백업|이력)"],
+    "require": [["복구|복원|되돌려|restor|recover"]]
+  },
+  "vault-settings-sync": {
+    "match": ["(?:옵시디언|볼트|Obsidian|vaults?).{0,45}(?:설정|settings)|(?:settings|설정).{0,40}(?:vaults|볼트)"],
+    "require": [["동기화|맞춰|맞추|동시 변경.{0,8}확인|sync|reconcile"]]
+  },
+  "vault-folder-classification": {
+    "match": ["세컨드\\s*브레인|second[ -]brain"],
+    "require": [["분류|역할.{0,10}(?:나눠|정리)|classify|sort|assign"]]
+  },
+  "wiki-subject-map": {
+    "match": ["위키\\s*(?:지식\\s*지도|주제\\s*트리)|wiki (?:knowledge map|subject (?:map|tree))"],
+    "require": [["구축|갱신|만들|분류|update|build|classify"]]
+  },
+  "media-subtitles": {
+    "match": ["(?:영상|동영상|음원|오디오|MP3|video|audio).{0,45}(?:자막|subtitle|SRT)|(?:자막|subtitle|SRT).{0,45}(?:영상|동영상|음원|video|audio)"],
+    "require": [["생성|만들|전사|generate|transcribe|create"]]
+  },
+  "ebook-library-organize": {
+    "match": ["전자책|EPUBs?|e-?books?"],
+    "require": [["파일명.{0,28}(?:정리|변경|표준화)|이름.{0,8}(?:바꿔|정리)|서가.{0,8}분류|rename|normalize.{0,18}(?:name|title)|file by (?:subject|series)"]]
+  },
+  "network-resume": {
+    "match": ["(?:와이파이|Wi-?Fi|핫스팟|hotspot|연결 대기|connection).{0,45}(?:전송|업로드|다운로드|동기화|transfer|download|upload|sync)|(?:전송|업로드|다운로드|transfer|download|upload).{0,45}(?:와이파이|Wi-?Fi|hotspot|핫스팟|connection)"],
+    "require": [["재개|이어\\s*(?:받|서)|resume|retry"]]
   }
 }
 ```
