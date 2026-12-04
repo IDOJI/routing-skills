@@ -1,26 +1,28 @@
 ---
 name: rule-based-data-transformation
-description: Apply original and user-defined rules to observed data. Trace raw values to rule groups, count applications, validate independently, and export Parquet files.
+description: Apply original and user-defined rules to observed data. Review unresolved raw values independently or validate a complete pipeline and export its traceable mappings and counts to Parquet.
 ---
 
-## 🟩2️⃣ 01. General principles
+# 01. 🟥1️⃣ General principles
 
 - Inspect actual unique values first. Never invent rows, unspecified exceptions, or hypothetical validation cases.
-- Follow the user's transformation rules. Implement every supplied condition, including conditions absent from this input.
+- Follow the user's transformation rules. For a full pipeline, implement every supplied condition, including conditions absent from this input. For a review of one stage, implement all conditions in the requested scope and the original functions they depend on.
 - Preserve existing variables, types, subjects, row order, and raw values. Store derived values in new columns.
-- Trace every transformed result to its rule. Use R and Parquet unless the user specifies otherwise. When generating code, apply the [R conventions](../coding-r/SKILL.md) by default and the [Python](../coding-python/SKILL.md) or [SAS](../coding-sas/SKILL.md) conventions when that language is requested. Across implementations, retain the rule blocks, precedence, validation, configurable output directory, and Parquet schemas described below. The R session and section-heading conventions apply to R scripts.
+- Trace every transformed result to its rule. Use R by default and Parquet for final pipeline outputs unless the user specifies otherwise. For code, apply the [R conventions](../coding-r/SKILL.md) or the requested [Python](../coding-python/SKILL.md) or [SAS](../coding-sas/SKILL.md) conventions. Across implementations, preserve rule precedence, validation, and, for exports, the configured directory and schemas.
 
-## 🟩2️⃣ 02. Rule types
+# 02. 🟥1️⃣ Rule types
 
 | Type | Definition | Handling |
 | --- | --- | --- |
 | Original general rule | General transformation supplied by the user | Apply as specified |
 | Original specific rule | Existing exception for a particular raw value | Takes precedence over general rules |
 | Additional user-defined rule | Rule added or revised by the user | Highest priority |
-| Additional interpretation | Clear notation differences in units, spacing, or delimiters | Record the rationale separately |
+| Additional interpretation | Approved interpretation of a notation difference in units, spacing, or delimiters | Record approval and rationale separately |
 | Undefined case | Meaning or transformed value cannot be determined | Flag for review |
 
-Implement all original general and specific rules in `ORIGINAL RULES`. Preserve their conditions and outputs even when the input contains no matching value. Put case-specific additions in a separate lookup table or function in `USER-DEFINED RULES`. Key each addition by the raw value or the full composite key. Keep the original definitions intact.
+Keep original general and specific rules and their constants in `ORIGINAL RULES`. Separate definitions, execution, and inspection. Give each distinct approved mechanism its own numbered `USER-DEFINED RULES` block, with stable block and rule codes. Follow the user's grouping and numbering. Preserve codes across edits unless the user requests reorganization. Unit normalization, notation or inequality interpretation, composite values, missing values, and exact corrections can require different blocks. Create only the blocks the task uses.
+
+A unit-normalization block performs only the approved conversion, then passes the normalized value to the applicable original calculation. Trace both codes under one final mapping. Keep additional corrections or interpretations in their own approved blocks. An exact instruction matches only its specified raw value and context. Evaluate approved exact exceptions before broader normalization. Preserve the original input and constants.
 
 When rules overlap, select the additional user-defined rule first, then the original specific rule, then the original general rule, then an approved interpretation. Record the winning group and source. Ask the user to resolve conflicting outcomes at the same priority.
 
@@ -28,13 +30,16 @@ In Korean reports, retain the labels `미관측` (unobserved) and `검토필요`
 
 Check each supplied condition against the input before applying precedence. Report a condition with no matching input separately as unobserved, with zero applications. Do not add synthetic records to the data or mapping to represent it.
 
-### Resolve unmatched cases
+## 02.1. 🟩2️⃣ Resolve unmatched cases
 
-1. Inspect distinct raw values and their frequencies. If the output depends on other columns, include their values in the mapping key.
-2. Flag each observed key with no approved match as needing review. Show the user the raw value, conditions, frequency (`N_ROWS`), and reason in a table.
-3. Ask how to transform or handle each case. Add the user's instructions to `USER-DEFINED RULES`, rerun from the original input, and validate outputs and counts. An additional instruction for an exact case takes precedence even if an original rule already matched it.
+1. For an independent review, start from the supplied unresolved vector or mapping table in its original order. Include context columns in the key when they determine the outcome. If context is missing, record what is needed. Source frequencies such as `N_ROWS` are available only from source records or supplied counts.
+2. Apply the approved blocks in scope and any original calculations they call. Provide separately labeled results per block. Distinguish a numeric result, an approved category-only result, an approved exclusion, and an unresolved value. Preserve original text and record the reason for each unresolved key in a review table.
+3. When a decision is needed, provide a copyable two-column Markdown table headed `RAW_VALUE` and `User-defined rule` (or the user's labels). Leave the second column empty. Quote or escape values for display so empty strings, literal missing-value labels, and actual missing values remain distinguishable. In R, also print `dput()` of the unresolved raw vector.
+4. Add new decisions to their approved blocks and rerun on the review input. For final analysis, reapply the updated rules to the original source and validate the complete dataset. A review may end with unresolved keys. Export a clearly labeled intermediate review table, including pending cases if present, only on request.
 
-## 🟩2️⃣ 03. Rule precedence
+# 03. 🟥1️⃣ Rule precedence
+
+The full pipeline follows the decision sequence below. A scoped review uses the same precedence on its supplied keys and ends at inspection.
 
 ```mermaid
 flowchart TB
@@ -72,9 +77,9 @@ flowchart TB
     class X,Y red;
 ```
 
-## 🟩2️⃣ 04. Transformation rule groups
+# 04. 🟥1️⃣ Transformation rule groups
 
-Assign each distinct transformation a meaningful group code.
+Document each rule once in a compact table with block ID, rule code, matching condition, calculation or interpretation, matching raw examples, expected outputs or categories, and applied `N_RAW`. For small sets list every assigned raw value. For larger sets show observed examples and retain the full mapping. Show normalized values and intermediate measurements where they explain the final result. Distinguish pre-precedence matches from assigned examples. A rule shadowed by an exception still has observed matches when its applied count is zero. Mark a defined rule with no matching input as unobserved. Keep the documentation consistent with the executable rules.
 
 | Field | Meaning |
 | --- | --- |
@@ -85,7 +90,7 @@ Assign each distinct transformation a meaningful group code.
 
 Use the same code for identical logic and separate codes for different logic. Keep codes stable across changes in sorting or frequency. For composite transformations, encode the combination of component rules. Give user-defined rules their own codes, such as `USER_01` and `USER_02`. Distinguish original exceptions from original general rules.
 
-## 🟩2️⃣ 05. Raw-value mapping table
+# 05. 🟥1️⃣ Raw-value mapping table
 
 Build a mapping table from the distinct observed values.
 
@@ -104,9 +109,9 @@ Build a mapping table from the distinct observed values.
 
 Create one mapping record per distinct raw value, extending the key with condition columns when they affect the result. Retain both raw and transformed values. Distinguish true NA, text denoting missingness, an empty string, and numeric zero. Include every transformed output when multiple variables are derived. Verify that joining the mapping to the input preserves all rows without duplication.
 
-## 🟩2️⃣ 06. Rule summary table
+# 06. 🟥1️⃣ Rule summary table
 
-Write a separate Parquet table showing which rules were used and how often.
+For a full pipeline, write a separate Parquet table showing which rules were used and how often. In a scoped review, report the supported columns in the console. Omit unavailable row and subject statistics or mark them unknown.
 
 | Field | Meaning |
 | --- | --- |
@@ -135,9 +140,9 @@ $$
 - Store `RAW_VALUES` as a Parquet list column that preserves original values. Read it back and check missing values, empty strings, and numeric zero.
 - Report zero applications for unobserved rules separately. Compute applied frequencies and raw-value lists from observed data.
 
-## 🟩2️⃣ 07. Compare old and new values
+# 07. 🟥1️⃣ Compare old and new values
 
-When a previous derived variable exists, write a separate comparison table.
+For a full pipeline with a previous derived variable, write a separate comparison table.
 
 | Category | Meaning |
 | --- | --- |
@@ -155,7 +160,7 @@ $$
 
 Judge correctness against the specified transformation rules. An existing derived value may itself be wrong.
 
-## 🟩2️⃣ 08. Validate results
+# 08. 🟥1️⃣ Validate results
 
 | Check | Method |
 | --- | --- |
@@ -173,13 +178,14 @@ Judge correctness against the specified transformation rules. An existing derive
 | Output | Read back each file and compare it with its pre-export data |
 | Input file integrity | Compare input checksums before and after saving |
 
+- Apply the checks relevant to the deliverable. A distinct-vector review can verify per-key outcomes and distinct counts. Source-row joins, participant totals, file checksums, and read-back checks require the corresponding records or files.
 - Derive expectations independently of the transformation function. Distinguish internal consistency from an independent check of correctness.
 - Test transformed values on observed source data. For an unobserved condition, check its implementation and application count.
 - Base expected counts on current data or user-provided evidence. Never transfer row, subject, or distinct-value counts from a previous project.
 - On failure, show the raw value, expected value, actual value, applied rule, and frequency.
-- Stop the final analysis export while any raw value is undefined or any validation fails. Report checks that were not run as unverified.
+- Print diagnostic results before stopping. Permit final analysis export only after all required decisions and pre-export checks pass. Report unavailable checks as unverified. Review output may include unresolved values and their reasons.
 
-## 🟩2️⃣ 09. Output files
+# 09. 🟥1️⃣ Output files
 
 | Filename | Contents |
 | --- | --- |
@@ -190,14 +196,14 @@ Judge correctness against the specified transformation rules. An existing derive
 
 - Save the final data, mapping, and rule summary together. Link the mapping and summary by `APPLIED_RULE_GROUP` so readers can trace which raw values each rule grouped.
 - The comparison file is optional when no earlier variable exists.
-- Let the user set `out_path` in the `Directory settings` block near the top of the R code. Honor requested filenames and construct each path with `file.path(out_path, filename)`. Create the directory at export time if needed.
+- Set `out_path` explicitly in the `Directory settings` block near the top of the R code. Keep it independent of the input file's location. Honor requested filenames and construct each path with `file.path(out_path, filename)`. Create the directory at export time if needed.
 - Preserve the input file. Back up an existing output before replacing it.
 - Write temporary files, read them back, and promote them to final paths only after validation passes. Treat partially saved output sets as incomplete.
 - Report actual paths, filenames, row counts, and column counts.
 
-## 🟩2️⃣ 10. R code structure
+# 10. 🟥1️⃣ R code structure
 
-Write standalone code that runs in a fresh R session.
+Use the sequence below as a reference for a complete pipeline. For a standalone review, retain only the requested stage and its dependencies, then renumber the sections to match the script. With sufficient supplied input, omit file loading, joins, comparisons, export, and file verification. In either mode use the console-first [R inspection conventions](../coding-r/SKILL.md#console-first-inspection).
 
 | Order | Code block | Purpose |
 | ---: | --- | --- |
@@ -207,7 +213,7 @@ Write standalone code that runs in a fresh R session.
 | 04 | Inspect actual data | Inspect observed distinct values and frequencies |
 | 05 | Utility functions | Define shared helpers |
 | 06 | ORIGINAL RULES | Define original general and specific rules, including unobserved conditions |
-| 07 | USER-DEFINED RULES | Define additional instructions for exact values or composite keys |
+| 07 | USER-DEFINED RULES | Define each approved mechanism in a separately numbered block |
 | 08 | Rule priority | Resolve precedence |
 | 09 | Transform unique values | Transform each distinct raw key |
 | 10 | Detect undefined values | Report unmatched keys and counts, and check unobserved rule counts |
@@ -219,31 +225,48 @@ Write standalone code that runs in a fresh R session.
 | 16 | Final verification | Read back and verify saved files |
 | 17 | Inspect results | Inspect final results and mappings |
 
-Use the following heading format for R code blocks.
+The following excerpts illustrate the [R section comment hierarchy](../coding-r/SKILL.md#numbered-section-comments-in-r-scripts) in a full pipeline. The inspection objects come from the preceding rule application and validation stages. Include their definitions when delivering a standalone script.
 
 ```r
-## 🟩2️⃣ 01. Packages ================================================
+# 01. 🟥1️⃣ Packages ================================================
 
-## 🟩2️⃣ 02. Directory settings ======================================
+# 02. 🟥1️⃣ Directory settings ======================================
 
+input_file <- file.path("data", "raw.parquet")  # Example path relative to the project root
 out_path <- "output"
 
-## 🟩2️⃣ 03. Load datasets ===========================================
+# 03. 🟥1️⃣ Load datasets ===========================================
 
-## 🟩2️⃣ 06. ORIGINAL RULES ==========================================
+raw_data <- arrow::read_parquet(input_file)
+
+# 06. 🟥1️⃣ ORIGINAL RULES ==========================================
 
 # Define all supplied original conditions, including unobserved ones.
 
-## 🟩2️⃣ 07. USER-DEFINED RULES ======================================
+# 07. 🟥1️⃣ USER-DEFINED RULES ======================================
 
-# Add user-approved mappings for specific source keys here.
+## 07.1. 🟩2️⃣ USER-DEFINED RULES 1 — Unit normalization ---------------
+# Apply the approved unit conversion and call the original calculation.
+
+## 07.2. 🟩2️⃣ USER-DEFINED RULES 2 — Exact corrections ----------------
+# Define only the approved raw keys and their outcomes.
+
+# 17. 🟥1️⃣ Inspect results =========================================
+## 17.1. 🟩2️⃣ Applied rules -----------------------------------------
+cat("\nRule summary\n")
+print(as.data.frame(rule_summary), row.names = FALSE)
+
+## 17.2. 🟩2️⃣ Review outcomes ---------------------------------------
+### 17.2.1. 🟨3️⃣ Unresolved values -----------------------------------
+cat("\nUnresolved values for the next review\n")
+dput(unresolved$RAW_VALUE)
 ```
 
 Write code comments in English and transformation rule descriptions and analysis results in Korean. When the user requests complete code, provide the full path from input to output. Avoid unnecessary synthetic data, hypothetical validation cases, and duplicated code.
 
-## 🟩2️⃣ 11. Final report
+# 11. 🟥1️⃣ Final report
 
-Report the following concisely, primarily in Markdown tables.
+Use the applicable items below as a coverage guide. For a review, report the results and decisions supported by its input. For a full pipeline, report required counts, validations, and artifacts once, primarily in Markdown tables. Reuse the rule documentation and mapping where they already answer a question.
 
 | Item | Contents |
 | --- | --- |
@@ -257,7 +280,7 @@ Report the following concisely, primarily in Markdown tables.
 | Validation | Pass, fail, or unverified for each check |
 | Outputs | Filenames, paths, and dataset structure |
 
-## 🟩2️⃣ 12. Practices to avoid
+# 12. 🟥1️⃣ Practices to avoid
 
 - Inventing unsupported rules for hypothetical input or applying unspecified numeric corrections.
 - Mixing original and additional user-defined rules in one block.

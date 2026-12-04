@@ -1,8 +1,8 @@
-# Fisher information
+# 🟥1️⃣ Fisher information
 
 Fisher information measures how sensitive an observation's log-likelihood is to small changes in a parameter. Under suitable conditions, more information permits more precise estimation.
 
-## Definition and example
+## 🟩2️⃣ Definition and example
 
 Let $p(x;\theta)$ be a density or probability mass function with scalar parameter $\theta$. The score is $S_\theta(x)=\partial_\theta\log p(x;\theta)$. For one observation, Fisher information is the expected squared score under $X\sim p(\cdot;\theta)$.
 

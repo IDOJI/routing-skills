@@ -8,4 +8,4 @@ If the local checkout is unreadable and remote lookup is permitted, read the req
 
 https://raw.githubusercontent.com/IDOJI/routing-skills/main/ROUTER.md
 
-For simple tasks or failed lookups, proceed as far as possible with project instructions. Treat paths in the central repository as instruction references. Edit the central repository only when requested. Work in the background unless screen interaction is needed.
+For Markdown headings and code section comments, apply the section markers in `core/output-format.md` even on simple tasks. If lookup fails, proceed as far as possible with project instructions. Treat paths in the central repository as instruction references. Edit the central repository only when requested. Work in the background unless screen interaction is needed.

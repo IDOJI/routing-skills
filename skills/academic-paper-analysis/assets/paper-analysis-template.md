@@ -1,13 +1,13 @@
-# Paper analysis
+# 🟥1️⃣ Paper analysis
 
-## Bibliographic information
+## 🟩2️⃣ Bibliographic information
 
-## Main conclusion
+## 🟩2️⃣ Main conclusion
 
-## Research question
+## 🟩2️⃣ Research question
 
-## Methods and data
+## 🟩2️⃣ Methods and data
 
-## Results and evidence
+## 🟩2️⃣ Results and evidence
 
-## Interpretation and limitations
+## 🟩2️⃣ Interpretation and limitations
