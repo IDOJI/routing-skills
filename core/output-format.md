@@ -8,6 +8,12 @@ For chat responses to be copied into Obsidian, wrap the whole response in a sing
 - Use Obsidian-compatible MathJax, with `$...$` for inline math and `$$...$$` for display math.
 - Give sources as copyable Markdown links. When code is needed, include prerequisites and execution instructions. Write code comments in English.
 
+## Data-processing output files
+
+Generate code that writes each result to a stable output path. Create the file on the first run and overwrite it at the same path on reruns without prompting. Use a different policy (such as appending, keeping a backup, or creating a timestamped version) only when the user requests it. This default applies to designated outputs. Keep raw inputs and unrelated files intact, and catch input/output path collisions before writing.
+
+When replacing a file, finish writing and checking a temporary file in the destination directory, then atomically replace the target where supported. A failed write or check must leave the last successful result available.
+
 ## Section markers
 
 Use a numbered outline for structured technical documents, reports, and substantial scripts unless the user or the target template specifies a different format. In a numbered heading, the number of numeric components, the heading depth, and the emoji level must agree. Start a child one level below its parent and return to the appropriate level for a sibling. Use only sections the content needs. Short notes can use unnumbered headings or a single paragraph.

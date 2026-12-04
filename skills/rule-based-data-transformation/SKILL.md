@@ -197,8 +197,8 @@ Judge correctness against the specified transformation rules. An existing derive
 - Save the final data, mapping, and rule summary together. Link the mapping and summary by `APPLIED_RULE_GROUP` so readers can trace which raw values each rule grouped.
 - The comparison file is optional when no earlier variable exists.
 - Set `out_path` explicitly in the `Directory settings` block near the top of the R code. Keep it independent of the input file's location. Honor requested filenames and construct each path with `file.path(out_path, filename)`. Create the directory at export time if needed.
-- Preserve the input file. Back up an existing output before replacing it.
-- Write temporary files, read them back, and promote them to final paths only after validation passes. Treat partially saved output sets as incomplete.
+- Apply the [data-processing output policy](../../core/output-format.md#data-processing-output-files) to every requested export. Reruns replace the designated Parquet files at the same paths by default.
+- Stage the complete data, mapping, and summary set (and the comparison when applicable). Read them back and validate the set before replacing any previous output. Publish the set together or restore the prior set if replacement fails partway.
 - Report actual paths, filenames, row counts, and column counts.
 
 # 10. 🟥1️⃣ R code structure
