@@ -146,6 +146,9 @@ class Catalog:
 
     def select(self, query, explicit_skills=(), workflow=None):
         query = unicodedata.normalize("NFKC", query)
+        requested_name = query.strip().removeprefix("$").lower()
+        if not explicit_skills and workflow is None and requested_name in self.skills:
+            explicit_skills = (requested_name,)
         if set(explicit_skills) - self.skills.keys():
             raise ValueError(f"Unknown skills: {', '.join(sorted(set(explicit_skills) - self.skills.keys()))}")
         if workflow is not None and workflow not in self.workflows:

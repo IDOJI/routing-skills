@@ -39,6 +39,13 @@ git clone https://github.com/IDOJI/routing-skills.git ~/Developer/routing-skills
 
 ## Collect learning notes in Obsidian
 
+The [vault routines](routes/vault-routines.md), [study routines](routes/study-routines.md) and [research routines](routes/research-routines.md) contain portable procedures migrated from the System vault. Route a request in Korean or English, or pass a registered skill name directly. The checkout contains the procedure used by `--context`. When working inside a managed vault, also read its applicable instructions for destinations, schemas, permissions and tool settings.
+
+```bash
+python3 scripts/route.py route '이 LLM 개념 설명을 적절한 곳에 저장해 줘.' --context
+python3 scripts/route.py route personal-wiki-extract --context
+```
+
 With the learning instructions active in ChatGPT, a question such as “What is Fisher information?” yields a titled, self-contained note. To select the same instructions from the CLI without conversational context, run:
 
 ```bash

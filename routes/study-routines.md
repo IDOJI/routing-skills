@@ -1,0 +1,86 @@
+# Textbooks, exercises and language study
+
+Choose by deliverable: file intake, chapter splitting, page extraction, exercise editing, card preparation or study practice. Read the target's local profile before applying subject-specific schemas, folder conventions or import settings.
+
+```json
+{
+  "textbook-llm-question": {
+    "match": ["(?:교재|챕터|CH\\s*\\d+).{0,45}(?:LLM|개념 설명|이 설명)|(?:chapter|textbook).{0,30}LLM|(?:LLM|개념 설명).{0,30}(?:챕터|CH\\s*\\d+|chapter)|(?:교재|챕터|CH\\s*\\d+).{0,20}(?:질문|답변)"],
+    "require": [["저장|넣어|기록|save|capture"]],
+    "exclude": ["(?:LLM|생성).{0,10}(?:문제|연습문제|exercises?)"]
+  },
+  "problem-note-edit": {
+    "match": ["문제\\s*노트|exercise notes?|problem notes?"],
+    "require": [["정답.{0,8}(?:숨|접)|선택지.{0,8}(?:강조|하이라이트)|빈칸.{0,8}백틱|hide.{0,12}answers?|format.{0,12}(?:choices|blanks)"]]
+  },
+  "llm-textbook-problem": {
+    "match": ["(?:교재|textbook).{0,25}(?:LLM|생성|generated).{0,12}(?:문제|exercise|problem)|LLM\\s*출제\\s*문제|generated textbook (?:exercises?|problems?)|(?=.*(?:출제|생성|만들))(?:수학|통계).{0,14}(?:연습)?문제|(?i:generate|design).{0,30}(?:math|statistics) (?:practice )?(?:problems|exercises)"],
+    "require": [["저장|넣|정리|save|store|출제|생성|generate|design"]]
+  },
+  "anki-card-common": {
+    "match": ["Anki|안키"],
+    "require": [["카드.{0,16}(?:생성|만들|준비|수정)|(?:prepare|create|update).{0,18}(?:cards?|deck)|(?:import|가져오기).{0,12}(?:실행|해\\s*줘)|카드.{0,16}(?:만들어|제작)|(?:만들|생성).{0,8}카드|카드.{0,8}만들"]]
+  },
+  "textbook-pdf-split": {
+    "match": ["(?:교재|textbook|book).{0,18}(?:PDF|챕터|chapter)|(?:split|분할).{0,20}(?:교재|textbook)"],
+    "require": [["쪼개|분할|나눠|나누|split"]]
+  },
+  "textbook-scan-ocr-pdf": {
+    "match": ["스캔\\s*(?:이미지|교재|폴더)|교재\\s*스캔|textbook scans?|scanned pages"],
+    "require": [["PDF.{0,12}(?:만들|생성|합쳐)|OCR.{0,12}(?:해|추가|처리)|combine|assemble|make.{0,12}PDF|add OCR"]]
+  },
+  "textbook-pdf-extract": {
+    "match": ["(?:교재|textbook).{0,25}(?:PDF|쪽|페이지)|(?:extract|convert).{0,25}textbook"],
+    "require": [["노트화|노트로|텍스트.{0,10}추출|본문.{0,10}추출|study notes|extract.{0,18}(?:text|figures)"]]
+  },
+  "textbook-file-organize": {
+    "match": ["(?:교재|textbook).{0,12}(?:파일|백업|archive|files?)"],
+    "require": [["정리|백업해|표준화|organize|back up|normalize"]]
+  },
+  "textbook-exam-router": {
+    "match": ["교재.{0,12}(?:루틴|시험자료)|기출.{0,8}(?:시험지|문제지|자료)|past exam (?:papers?|files?)|textbook intake|교재.{0,20}(?:북마크|아웃라인|노트.{0,8}(?:파일명|제목))|textbook.{0,18}(?:bookmarks?|untitled notes)"],
+    "require": [["적용|정리|분류|진행|file|organize|process|붙여|제목.{0,6}달|추가|만들|title|add"]]
+  },
+  "textbook-toc-folders": {
+    "match": ["교재.{0,15}목차|교재.{0,15}폴더 구조|textbook.{0,20}(?:contents|TOC)"],
+    "require": [["폴더.{0,12}(?:생성|만들|구성)|(?:build|create).{0,30}folder"]]
+  },
+  "daily-study-rules": {
+    "match": ["TOEFL.{0,16}(?:speaking|interview)|토플.{0,12}(?:스피킹|인터뷰)|Take an Interview|매일 공부 규칙"],
+    "require": [["연습|시작|진행|practice|coach|start|매일 공부 규칙"]]
+  },
+  "japanese-reading-note": {
+    "match": ["일본어.{0,24}(?:독해|후리가나)|Japanese.{0,20}(?:reading notes?|furigana)"],
+    "require": [["정리|붙여|만들|번역|format|annotate|add"]]
+  },
+  "english-parallel-reading": {
+    "match": ["영어.{0,22}(?:한국어|문장별|번갈아)|영한.{0,12}(?:대역|문장별)|English.{0,24}Korean"],
+    "require": [["문장별.{0,8}해석|번갈아|교대|대역.{0,8}(?:만들|작성)|interleave|align|sentence.by.sentence"]]
+  },
+  "anki-language-review": {
+    "match": ["(?:일본어|영어|Japanese|English).{0,30}(?:Anki|안키)|(?:Anki|안키).{0,24}(?:일본어|영어|Japanese|English)"],
+    "require": [["검수 표|검수표|pending|CSV|review table"]],
+    "with": ["anki-card-common"]
+  },
+  "english-exercise-notes": {
+    "match": ["영어.{0,22}(?:객관식|빈칸 문제)|English.{0,16}(?:multiple.choice|gap.fill)"],
+    "require": [["저장|나눠|정리|split|save|organize"]]
+  },
+  "lean-proof-check": {
+    "match": ["Lean\\s*4|mathlib"],
+    "require": [["증명.{0,15}(?:검증|확인|형식화)|(?:verify|formalize|check).{0,20}(?:proof|theorem)"]]
+  },
+  "english-reading-capture": {
+    "match": ["영어.{0,15}읽을\\s*거리|영어.{0,12}읽기 자료|English reading passage"],
+    "require": [["저장|문제.{0,8}만들|save|capture"]]
+  },
+  "textbook-sentence-filing": {
+    "match": ["교재.{0,25}(?:영어 문장|문장들)|textbook.{0,25}sentence pairs|sentence pairs.{0,30}textbook"],
+    "require": [["저장|넣어|배치|file|save"]]
+  },
+  "anki-kanji-headings": {
+    "match": ["한자.{0,22}(?:heading|헤딩|H2|훈음)|kanji.{0,20}heading"],
+    "require": [["뜻풀이|보강|add.{0,12}gloss|annotate"]]
+  }
+}
+```

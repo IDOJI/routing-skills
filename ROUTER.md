@@ -16,6 +16,9 @@ Classify the request by its purpose, deliverable, inputs, and explicit constrain
 - [Mermaid and HTML visualization](routes/visualization.md)
 - [Writing and technical editing](routes/writing.md)
 - [Obsidian and skill management](routes/knowledge-management.md)
+- [Vault and source management](routes/vault-routines.md)
+- [Textbooks, exercises and language study](routes/study-routines.md)
+- [Research libraries, analysis records and presentations](routes/research-routines.md)
 
 ## Workflow registry
 
