@@ -1,6 +1,6 @@
 # Instruction Router
 
-Classify the request by its purpose, deliverable, inputs, and explicit constraints. For a simple question, use the shared output rules directly. In ChatGPT, start with the first text reply in one copyable Obsidian raw Markdown block unless the user explicitly requests another format or preview. In a conversation or project dedicated to collecting Obsidian learning notes, use `learning-to-obsidian` even for short conceptual questions. Read only the routes and skills needed for specialized tasks.
+Classify the request by its purpose, deliverable, inputs, and explicit constraints. For a simple question, use the shared output rules directly. In ChatGPT, write directly in Obsidian-compatible Markdown. Wrap the whole reply in a code block only on explicit request. In a conversation or project dedicated to collecting Obsidian learning notes, use `learning-to-obsidian` even for short conceptual questions. Read only the routes and skills needed for specialized tasks.
 
 1. Apply the [shared principles](core/principles.md) and [output format](core/output-format.md). Give priority to project rules and the user's requested format.
 2. When following this router by URL, resolve its relative paths from the same repository and revision. Read only the relevant domains below. Combine skills for explicitly requested deliverables across domains. A passing mention or a simple definition usually needs no specialist skill.
