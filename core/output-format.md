@@ -7,6 +7,7 @@ For chat responses to be copied into Obsidian, wrap the whole response in a sing
 - Provide Mermaid source for structural diagrams. For quantitative charts and cards suited to HTML, supply HTML with inline CSS.
 - Use Obsidian-compatible MathJax, with `$...$` for inline math and `$$...$$` for display math.
 - Give sources as copyable Markdown links. When code is needed, include prerequisites and execution instructions. Write code comments in English.
+- When a reply includes runnable code, put it in a single fenced code block in execution order so the user can copy it all at once. Use multiple blocks if the user explicitly requests them.
 
 ## Data-processing output files
 
