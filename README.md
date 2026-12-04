@@ -26,8 +26,10 @@ For behavior-preserving cleanup, ask to simplify existing code. For example, `py
 | Environment | Adapter | Setup |
 | --- | --- | --- |
 | Codex | [AGENTS.md](adapters/codex/AGENTS.md) | Add the connection instructions to the project's existing `AGENTS.md`. |
-| ChatGPT | [Custom instructions](adapters/chatgpt/custom-instructions.md) | After publishing to GitHub, paste the adapter into custom instructions. To try a cloud version first, upload the Markdown files as project sources and keep the local-source instruction. |
+| ChatGPT | [Custom instructions](adapters/chatgpt/custom-instructions.md) | Paste the adapter into ChatGPT custom or project instructions to apply the Obsidian format from the first text reply, including when GitHub is unavailable. |
 | Obsidian | [AGENTS.md](adapters/obsidian/AGENTS.md) | Add the adapter to the vault's existing `AGENTS.md` and use a checkout path the agent can read. |
+
+For one conversation, you can say “Follow the router at https://raw.githubusercontent.com/IDOJI/routing-skills/refs/heads/main/ROUTER.md and apply its Obsidian output format starting with this reply.” The compact adapter also carries the essential format locally.
 
 ChatGPT can read GitHub files when its tools and permissions allow it. The Codex and Obsidian adapters read files by path. For native skill discovery, register the skills in the platform's supported skill location.
 

@@ -1,13 +1,21 @@
 # Output format
 
-Use the user's requested format. When delivering a file, save it in the target format.
+## Obsidian delivery in ChatGPT
 
-For chat responses to be copied into Obsidian, wrap the whole response in a single outer four-backtick `markdown` block. Use three backticks and a language identifier for nested code and Mermaid. When writing a `.md` file directly to the vault, save the Markdown body without the outer fence.
+From the first reply, deliver every ChatGPT text answer as raw Markdown ready to paste into Obsidian in one copy. This applies to short answers and specialist work. It takes precedence over other style and visualization preferences. Use a different format or show a rendered preview only when the user explicitly asks for it.
 
-- Provide Mermaid source for structural diagrams. For quantitative charts and cards suited to HTML, supply HTML with inline CSS.
-- Use Obsidian-compatible MathJax, with `$...$` for inline math and `$$...$$` for display math.
-- Give sources as copyable Markdown links. When code is needed, include prerequisites and execution instructions. Write code comments in English.
-- When a reply includes runnable code, put it in a single fenced code block in execution order so the user can copy it all at once. Use multiple blocks if the user explicitly requests them.
+- Put the entire answer inside one outer fence. Open it on its own line with four backticks immediately followed by `markdown`. Close it with the same number of backticks on its own line. Choose a longer outer fence if needed. Its length is the greater of four and one more than the longest backtick run in the body. Put all titles, prose, tables, formulas, code, visuals, source URLs and conclusions inside. The opening and closing fences are the first and last lines.
+- Use inner triple-backtick blocks with standard language identifiers for code and Mermaid. For runnable code, include the complete program in one inner block in execution order by default. Use a longer inner fence if the code itself contains a fence. Preserve literal backslashes, braces, dollar signs, and backticks throughout the source.
+- Embed HTML directly in the Markdown body and write MathJax directly in prose or display blocks. Supply complete, copyable visual source. Keep ChatGPT-only cards, widgets, rendered charts, diagrams, and previews out of the default answer. Provide citations as ordinary Markdown links or plain URLs that survive copying.
+- When saving a requested file, use its native format. A vault Markdown file contains the body without the chat transport fence. For a code answer, provide the code inline unless a file or repository change is requested. Briefly state the environment, dependencies, and constraints needed to run it. Use English code comments and macOS examples unless the user specifies a different environment.
+
+## Choosing a visual
+
+Use a Markdown table for a simple numerical comparison. Include a visual without waiting for a separate request when it clarifies the answer. Keep key figures and the conclusion accessible in text or a table as well.
+
+- For a substantial paper summary, method, algorithm, data process, architecture, causal or conceptual relationship, or multistep procedure, normally include a [Mermaid diagram](../skills/visualization-mermaid/SKILL.md) of the actual structure. Omit it for a simple question.
+- For cards, card-based flowcharts, pipelines, infographics, statistical charts, KPIs, dashboards, heatmaps, and timelines, use [HTML with inline CSS](../skills/visualization-html/SKILL.md). For a pipeline where algorithmic dependencies are the point, Mermaid can show them more clearly. If an accurate HTML layout is impractical, use Mermaid for relationships or a Markdown table for values.
+- Use [Obsidian MathJax](../skills/mathematics-latex/SKILL.md) for formulas. Write inline math as `$...$` and display math between matching `$$` lines, each on its own line, with blank lines outside the block.
 
 ## Data-processing output files
 

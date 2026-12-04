@@ -3,8 +3,9 @@ name: visualization-html
 description: Build quantitative charts, KPI cards, and dashboards with HTML and inline CSS suitable for pasting into Obsidian.
 ---
 
-1. Identify the comparison, units, denominator, and aggregation period. Flag values that need verification when source data is missing.
-2. Choose a table, bars, or cards suited to the task. Use a consistent scale for bar lengths and display values and units directly.
-3. Deliver an HTML fragment for embedding in Markdown. Use inline CSS and standard CSS fallbacks for Obsidian theme colors.
-4. Convey status with text, labels, or numbers as well as color. Keep the fragment independent of external libraries and JavaScript.
-5. Verify data accuracy and readability on narrow screens and in light and dark themes.
+1. Use a minimal academic or technical layout appropriate to the task. Choose cards for a pipeline, timeline, or parallel branches and a quantitative chart for a comparison. Title the figure and show units, the denominator, the scale maximum and normalization basis, and sample size where applicable. Use a common scale for comparable groups. Distinguish missing values from zero. Never infer causality or statistical significance from presentation alone.
+2. Embed the complete HTML fragment directly in the raw Markdown body. Leave a blank line before and after the fragment and keep its internal lines contiguous so Obsidian parses it as one block. Put all CSS in element `style` attributes. Keep it self-contained without stylesheets, `<style>` tags, JavaScript, libraries or plugins.
+3. Prefer Obsidian's `--text-normal`, `--text-muted`, `--background-primary`, `--background-secondary`, `--background-modifier-border` and `--interactive-accent` with legible fallbacks in `var()`. Use Flexbox or CSS Grid, relative widths, consistent spacing and alignment. Prefer flat fills over shadows, gradients or animation.
+4. For a card pipeline, use rounded cards with a title, key value when available, and brief explanation. Connect actual steps with arrows and arrange parallel branches side by side where space permits. Use wrapping or responsive grid tracks for narrow screens.
+5. For horizontal bars, place the label on the left, the track and fill in the center, and the value or percentage on the right. Allow the label and value to wrap above the bar on narrow screens. Use 8–12 px bar height, 12–16 px between items, `border-radius:999px` and a default fill of `#64748b`. Use a separate accent for meaningful highlights and `font-variant-numeric:tabular-nums` for values.
+6. Compute visual lengths, heights, areas and percentages from the data. Check tag nesting, inline CSS, numbers, scales and layout on narrow screens and in light and dark themes where possible. Use text or numbers in addition to color, keep semantics consistent, and include the key values and conclusion in the surrounding prose or table.

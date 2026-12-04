@@ -1,12 +1,12 @@
 # Instruction Router
 
-Classify the request by its purpose, deliverable, inputs, and explicit constraints. Use the current environment's defaults for simple questions. In a conversation or project dedicated to collecting Obsidian learning notes, use `learning-to-obsidian` even for short conceptual questions. Read only the routes and skills needed for specialized tasks.
+Classify the request by its purpose, deliverable, inputs, and explicit constraints. For a simple question, use the shared output rules directly. In ChatGPT, start with the first text reply in one copyable Obsidian raw Markdown block unless the user explicitly requests another format or preview. In a conversation or project dedicated to collecting Obsidian learning notes, use `learning-to-obsidian` even for short conceptual questions. Read only the routes and skills needed for specialized tasks.
 
 1. Apply the [shared principles](core/principles.md) and [output format](core/output-format.md). Give priority to project rules and the user's requested format.
-2. Choose the relevant domains below. Combine skills for explicitly requested deliverables across domains. A passing mention or a simple definition usually needs no specialist skill.
-3. Use the domain's criteria and the task intent to select `skills/<name>/SKILL.md`. Prefer an explicitly requested skill. Read supporting resources only when their stated conditions apply.
+2. When following this router by URL, resolve its relative paths from the same repository and revision. Read only the relevant domains below. Combine skills for explicitly requested deliverables across domains. A passing mention or a simple definition usually needs no specialist skill.
+3. Use the domain's criteria and the task intent to select `skills/<name>/SKILL.md`. Prefer an explicitly requested skill. For a visual or equation that helps answer the question, use the corresponding guidance linked from the output format. Read supporting resources only when their stated conditions apply.
 4. When all required skills for a workflow are selected, open `workflows/<name>.md`. Apply its skills in order and incorporate any others the request needs. Prefer the workflow with the most required skills. If the largest candidates tie, apply the selected skills without a workflow.
-5. Run the [final checks](core/validation.md). If an instruction file is unavailable, proceed as far as possible with the environment's defaults and identify the missing file when relevant.
+5. Run the [final checks](core/validation.md). If an instruction file is unavailable, proceed as far as possible with the environment's defaults and state which instructions could not be accessed. Claim only the files actually read.
 
 ## Domain routes
 

@@ -3,7 +3,7 @@ name: mathematics-latex
 description: Derive or verify formulas and express them in Obsidian-compatible MathJax. Use for proofs, equation solving, and LaTeX conversion.
 ---
 
-1. State notation, domains, indices, and assumptions. Define each symbol at first use.
-2. Explain the key transformations in a derivation or proof. State approximations and additional assumptions where they enter.
-3. Use `$...$` for inline math and `$$...$$` for display math. Use `aligned` inside a block for multiline equations. Avoid dependencies on document preambles or custom macros.
-4. Verify signs, dimensions, and boundary conditions. Check simple special cases where appropriate.
+1. State notation, domains, indices, parameters and assumptions. Define each symbol at first use and keep notation consistent.
+2. Explain key transformations in a derivation. State approximations and their conditions. Use `aligned` for multiline derivations and `cases` for piecewise definitions. Split long formulas into readable display blocks.
+3. Write Obsidian MathJax directly in the Markdown body. Use `$...$` inline. For display math place each `$$` delimiter on a line of its own, with a blank line before the opening and after the closing delimiter. Avoid `\(...\)` and `\[...\]` delimiters. Preserve literal LaTeX backslashes, braces, and dollar signs. Use syntax supported without extra packages, preambles or custom macros.
+4. Verify signs, dimensions, boundary conditions, subscripts, superscripts and grouping. Pair parentheses, delimiters, `\left` with `\right` and `\begin` with the corresponding `\end`. Check simple special cases where appropriate.
