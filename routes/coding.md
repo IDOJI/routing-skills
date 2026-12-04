@@ -32,7 +32,7 @@ Load the language skill for the requested code, its file type, or its library. S
     "require": [
       [
         "구현|작성|만들|짜\\s*(?:줘|주)|추가|개발|테스트해|수정|고쳐|디버깅|검토|리뷰|리팩터|최적화|해결|실행|검증",
-        "분석해|집계|계산해|시각화|그려|변환해|적용해|저장해|병합해|조인해|읽어|불러와|적합해|추정해",
+        "분석해|집계|계산해|시각화|그려|변환해|적용(?:해|하)|저장해|병합해|조인해|읽어|불러와|적합해|추정해",
         "(?a:\\b(?:implement|build|make|write|create|add|fix|debug|run|review|refactor|optimi[sz]e|verify|port|convert|apply|compute|aggregate|analy[sz]e|merge|join|export)\\b)",
         "(?a:(?:^|\\b(?:please|you|to)\\s+)(?:test|plot|read|load|fit)\\b)",
         "(?a:\\b(?:code|script|function) for\\b)",
