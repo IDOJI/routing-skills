@@ -14,7 +14,7 @@ Classify the request by its purpose, deliverable, inputs, and explicit constrain
 - [Implementation, debugging, and testing](routes/coding.md)
 - [Data processing and rule-based transformations](routes/data-science.md)
 - [Mermaid and HTML visualization](routes/visualization.md)
-- [Writing and technical editing](routes/writing.md)
+- [Fiction writing and technical editing](routes/writing.md)
 - [Obsidian and skill management](routes/knowledge-management.md)
 - [Vault and source management](routes/vault-routines.md)
 - [Textbooks, exercises and language study](routes/study-routines.md)
@@ -28,6 +28,7 @@ Each array lists the required skills in execution order.
 ```json
 {
   "learning-to-obsidian": ["academic-knowledge", "obsidian-note-writing"],
+  "novel-writing": ["writing-novel"],
   "paper-to-obsidian": ["academic-paper-analysis", "obsidian-note-writing"],
   "graduate-application": ["apply-profile-reader", "apply-program-fit-mapper", "brainstorm-personal-statements", "statement-of-purpose", "apply-sop-writer", "general-writing", "red-pen", "apply-package-auditor"],
   "sas-code-humanizer": ["coding-humanizer", "coding-sas"]

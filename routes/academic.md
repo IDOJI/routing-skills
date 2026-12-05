@@ -9,7 +9,7 @@ Use these routes to review or summarize papers, draft manuscripts, or work throu
     "require": [["분석", "요약", "리뷰", "검토", "평가", "읽고", "정리", "비교", "analy[sz]", "summari[sz]", "review", "critique", "evaluate", "compare"]]
   },
   "academic-paper-writing": {
-    "match": ["논문", "원고", "초록", "저널", "manuscript", "abstract", "research paper"],
+    "match": ["논문", "초록", "저널", "abstract", "research paper", "\\b(?:research|academic|scientific|journal) manuscript\\b", "(?s)^(?!.*(?:(?<![가-힣])소설|웹\\s*소설|라이트\\s*노벨|작중|\\b(?:fiction(?:al)?|light[- ]novels?|web[- ]?novels?|novel (?:manuscript|draft)|short story)\\b)).*(?:원고|\\bmanuscript\\b)"],
     "require": [["작성", "초안", "교정", "다듬", "고쳐", "편집", "윤문", "write", "draft", "revise", "edit", "polish"]]
   },
   "mathematics-latex": {

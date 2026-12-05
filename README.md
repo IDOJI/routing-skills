@@ -62,6 +62,17 @@ python3 scripts/route.py route 'What is Fisher information?' --workflow learning
 
 Use the vault organization skill to review duplicates or build a map of content from existing notes. [Learning workflow](workflows/learning-to-obsidian.md) · [Vault organization](skills/obsidian-vault-organization/SKILL.md) · [Recommended skills](skills/academic-knowledge/references/recommended-skills.md)
 
+## Write fiction
+
+The novel-writing workflow supports premise and worldbuilding, chapter drafting, serial continuity, and language-specific revision. Ask for the phase you need or select the workflow explicitly.
+
+```bash
+python3 scripts/route.py route '소설 쓰기' --context
+python3 scripts/route.py route 'Line edit this chapter.' --workflow novel-writing --context
+```
+
+[Novel-writing workflow](workflows/novel-writing.md) · [Fiction craft guide](skills/writing-novel/references/craft.md) · [Upstream skills by writing stage](skills/writing-novel/references/sources.md)
+
 ## Add a skill
 
 1. Use the [skill template](templates/skill-template.md) to create `skills/<domain>-<task>/SKILL.md`. Match the directory name to the front matter's `name`.
