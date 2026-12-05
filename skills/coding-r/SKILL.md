@@ -23,6 +23,7 @@ For a review of one stage, start from the supplied vector or table and include i
 
 ## Console-first inspection
 
-- Collect review results in a final `Inspect results` section. Use `cat()` for labels and `print()`, `table()`, `summary()`, or `str()` for the results. Reserve `View()` for an explicit request or a task that needs an interactive viewer.
+- For data-loading and analysis scripts, print the structure of the data to the console. Do not call `View()` or `utils::View()`. After loading, use `print(dim(data))` and `str(data)` to show dimensions, column names, and types. Show a small preview with `print(utils::head(data))` when useful. If filtering or transformation changes the analysis input, inspect that input before fitting the model or computing summaries. Make the output visible when the script is sourced or run with `Rscript`.
+- Collect review results in a final `Inspect results` section. Use `cat()` for labels and `print()`, `table()`, `summary()`, or `str()` for the results.
 - Print all relevant rows and columns of small tables, accounting for the object's print method. For large inputs, print group totals, failures, and a diagnostic subset. Show enough digits to distinguish meaningful differences. Quote text when `""`, `"NA"`, and `NA_character_` have different meanings. Use `dput()` for an exact, reusable vector or small object.
 - Include the raw values, outcomes, rule identifiers, and counts that the review requires. Print failing keys, actual and expected values, and other diagnostics before stopping on an error. Print each result once.
