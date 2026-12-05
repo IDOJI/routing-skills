@@ -19,6 +19,7 @@ Classify the request by its purpose, deliverable, inputs, and explicit constrain
 - [Vault and source management](routes/vault-routines.md)
 - [Textbooks, exercises and language study](routes/study-routines.md)
 - [Research libraries, analysis records and presentations](routes/research-routines.md)
+- [Graduate applications and admissions essays](routes/graduate-admissions.md)
 
 ## Workflow registry
 
@@ -28,6 +29,7 @@ Each array lists the required skills in execution order.
 {
   "learning-to-obsidian": ["academic-knowledge", "obsidian-note-writing"],
   "paper-to-obsidian": ["academic-paper-analysis", "obsidian-note-writing"],
+  "graduate-application": ["apply-profile-reader", "apply-program-fit-mapper", "brainstorm-personal-statements", "statement-of-purpose", "apply-sop-writer", "general-writing", "red-pen", "apply-package-auditor"],
   "sas-code-humanizer": ["coding-humanizer", "coding-sas"]
 }
 ```

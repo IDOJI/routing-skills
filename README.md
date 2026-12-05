@@ -21,6 +21,12 @@ For R, Python, and SAS code, the router selects language-specific guidance along
 
 For behavior-preserving cleanup, ask to simplify existing code. For example, `python3 scripts/route.py route 'Simplify this one-use SAS macro.' --context` loads the shared cleanup and SAS instructions. [Code humanizer](skills/coding-humanizer/SKILL.md) · [SAS cleanup workflow](workflows/sas-code-humanizer.md)
 
+## Prepare a graduate application
+
+Ask for the task you need in Korean or English. A general SOP draft, a committee-style research SOP review, and questions to help you write your own personal statement select different skills. The [admissions routes](routes/graduate-admissions.md) also cover program fit, CVs, faculty outreach, recommendations, interviews, and package audits.
+
+For example, `python3 scripts/route.py route 'Review my PhD SOP for research fit.' --context` loads the research SOP instructions. Use `python3 scripts/route.py route --workflow graduate-application --context` to work through the full application.
+
 ## Use with an agent
 
 | Environment | Adapter | Setup |
